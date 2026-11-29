@@ -300,11 +300,8 @@ P1[3]=[
   fila('En la costa alta se forman '+i('acantilados'))],
  'Costa baja: el terreno está al mismo nivel que el mar y se forman playas. Costa alta: el terreno está elevado por encima del mar y se forman acantilados.'),
 ('tipos-paisaje','¿Es de costa o de interior?',[
-  fila('Un acantilado sobre el mar '+g('de costa',['de costa','de interior'],False),'data-clase="lugar:acantilado"'),
-  fila('Una llanura lejos del mar '+g('de interior',['de costa','de interior'],False),'data-clase="lugar:llanura"'),
-  fila('Una playa '+g('de costa',['de costa','de interior'],False),'data-clase="lugar:playa"'),
-  fila('Unas montañas lejos del mar '+g('de interior',['de costa','de interior'],False),'data-clase="lugar:montaña"')],
- 'Acantilados y playas están en la costa. Las montañas y las llanuras lejos del mar son paisajes de interior.'),
+  forma_lugar('playa'),forma_lugar('acantilado'),forma_lugar('meseta'),forma_lugar('valle')],
+ 'Las playas y los acantilados están en la costa. Las mesetas y los valles son formas del relieve de interior, lejos del mar.'),
 ]
 
 # =====================================================================
@@ -348,7 +345,7 @@ P2[1]=[
 ('relieve-interior','Relieve de llanura. ¿Qué es cada letra?',[
   dib('relieve',parte='llanura',letras='A=meseta;B=llanura;C=depresión'),
   letra_g('A','meseta',LLANURA),letra_g('B','llanura',LLANURA),letra_g('C','depresión',LLANURA)],
- 'Llanura: gran superficie plana. Meseta: llanura elevada (está alta). Depresión: llanura más baja que el terreno que la rodea.'),
+ 'Llanura: gran superficie plana. Meseta: extensión llana elevada (está alta). Depresión: llanura más baja que el terreno que la rodea.'),
 ('relieve-costa','Clasifica estas formas del relieve: ¿son de costa o de interior?',[
   forma_lugar('península'),forma_lugar('cordillera'),forma_lugar('depresión'),forma_lugar('bahía'),forma_lugar('acantilado'),forma_lugar('colina')],
  'De costa: cabos, penínsulas, golfos, bahías, islas, archipiélagos (y acantilados y playas). De interior: montañas, sierras, cordilleras, colinas, valles, llanuras, mesetas y depresiones.'),
@@ -412,13 +409,13 @@ P2[3]=[
 ('relieve-interior','Escribe el nombre de cada letra.',[
   dib('relieve',parte='llanura',letras='A=depresión;B=meseta;C=llanura'),
   fila(L('A')+' '+i('depresión')),fila(L('B')+' '+i('meseta')),fila(L('C')+' '+i('llanura'))],
- 'Meseta: llanura elevada. Depresión: llanura por debajo del terreno que la rodea. Llanura: gran superficie plana.'),
+ 'Meseta: extensión llana elevada. Depresión: llanura por debajo del terreno que la rodea. Llanura: gran superficie plana.'),
 ('relieve-interior','¿Sierra o cordillera?',[
   fila('Conjunto de sierras alineadas: '+g('cordillera',['sierra','cordillera'],False)),
   fila('Conjunto de montañas alineadas: '+g('sierra',['sierra','cordillera'],False)),
   fila('La montaña tiene tres partes: la cima, la falda o ladera y el '+i('pie'))],
  'Montañas en fila → sierra. Sierras en fila → cordillera. Partes de la montaña: cima, falda o ladera y pie.'),
-('relieve-interior','¿Qué diferencia hay entre el relieve de costa y el de interior? Completa.',[
+('relieve-interior','Completa.',[
   fila('Los cabos, las penínsulas, los golfos, las bahías, las islas y los archipiélagos son formas del relieve de '+g('costa',['costa','interior'],False)),
   fila('Las colinas, las montañas, las sierras, las cordilleras y los valles son formas del relieve de '+g('montaña',['montaña','llanura'],False)),
   fila('Las llanuras, las mesetas y las depresiones son formas del relieve de '+g('llanura',['montaña','llanura'],False))],
@@ -471,7 +468,7 @@ P3[1]=[
 ('relieve-espana','Más sistemas exteriores. Elige.',[
   fila('Los Pirineos separan la Península de '+g('Francia',['Francia','Portugal','África'])),
   fila('Los sistemas Béticos están formados por las cordilleras Subbética y '+g('Penibética',['Penibética','Cantábrica'],False))],
- 'Los Pirineos están en el norte y hacen de frontera con Francia. Los sistemas Béticos, en el sur, están formados por dos cordilleras: la Subbética y la Penibética.'),
+ 'Los Pirineos están en el norte y separan la Península de Francia. Los sistemas Béticos, en el sur, están formados por dos cordilleras: la Subbética y la Penibética.'),
 ]
 P3[2]=[
 ('relieve-espana','Adivina la forma del relieve. Pon en orden cada palabra.',[
@@ -519,7 +516,7 @@ P3[3]=[
 ('relieve-espana','Sistemas exteriores. Escribe lo que falta.',[
   esp({'A':'Pirineos','B':'macizo Galaico','C':'montes Vascos','D':'sistemas Béticos'}),
   fila(L('A')+' '+i('Pirineos')),fila(L('B')+' macizo '+i('Galaico')),fila(L('C')+' montes '+i('Vascos')),fila(L('D')+' sistemas '+i('Béticos'))],
- 'Los Pirineos (noreste, frontera con Francia), el macizo Galaico (noroeste), los montes Vascos (norte) y los sistemas Béticos (sur).'),
+ 'Los Pirineos (noreste, separan la Península de Francia), el macizo Galaico (noroeste), los montes Vascos (norte) y los sistemas Béticos (sur).'),
 ('relieve-espana','Escribe lo que falta.',[
   esp({'A':'sistema Central','B':'montes de Toledo','C':'depresión del Guadalquivir','D':'depresión del Ebro'}),
   fila(L('A')+' sistema '+i('Central')),fila(L('B')+' montes de '+i('Toledo')),fila(L('C')+' depresión del '+i('Guadalquivir')),fila(L('D')+' depresión del '+i('Ebro'))],

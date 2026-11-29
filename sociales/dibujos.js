@@ -20,6 +20,13 @@
         lo que ve una niña (de espaldas) mirando al horizonte; el sol o la estrella polar está sobre la letra data-en
    <div class="monte" data-letras="A=umbría;B=solana"></div>                         la primera letra es la ladera izquierda
    <div class="rosa" data-letras="A=este;B=sur" data-estilo="brujula"></div>        lo que no lleva letra sale con su inicial (N, S, E, O)
+   Unidad 2:
+   <div class="paisaje" data-relieve="montaña|llanura" data-mar="|playa|acantilado" data-elementos="agua,vegetación,fauna,carretera,puente,edificios,túnel,cultivo" data-letras="A=puente"></div>
+        un paisaje con esos elementos (relieve siempre); con mar es de costa. data-nombres pone el nombre de cada elemento
+   <div class="costas" data-letras="A=costa alta;B=costa baja" data-nombres="1"></div>  costa alta y baja de lado (valores: costa alta, costa baja, acantilado, playa)
+   <div class="formas-costa" data-letras="A=cabo;B=golfo" data-nombres="1"></div>      cabo, península, istmo, golfo, bahía, isla, archipiélago (vista desde arriba)
+   <div class="relieve" data-parte="montaña|llanura" data-letras="A=cima"></div>       montaña, cima, falda o ladera, pie, sierra, cordillera, colina, valle | llanura, meseta, depresión
+   <div class="espana" data-letras="A=Pirineos" | data-numeros="1"></div>             relieve de España: Meseta, sistemas, depresiones (con números añade la leyenda)
 */
 (function(){
 'use strict';
@@ -448,7 +455,7 @@ function etiquetaEn(s,div,valor,x,y,nombre,attrs,k){const L=letraDe(div,valor);i
 function dibujarPaisaje(div){
   const W=420,H=290,HZ=120;const s=svg(W,H);const els=lista(div.dataset.elementos).map(norm);const hay=e=>els.includes(norm(e));
   const montana=norm(div.dataset.relieve||'montaña')==='montana';const mar=div.dataset.mar||'';
-  const fin=mar?300:W; // donde acaba la tierra
+  const fin=mar?300:W; // donde acaba la tierra (con acantilado, la pared empieza un poco antes)
   el('rect',{x:0,y:0,width:W,height:H,rx:14,fill:'#cdeefb'},s);
   // relieve del fondo
   if(montana){
@@ -463,11 +470,11 @@ function dibujarPaisaje(div){
   if(mar==='playa'){el('polygon',{points:pts([[285,HZ],[330,HZ],[375,H],[315,H]]),fill:'#f3dc9b'},s);
     el('polygon',{points:pts([[330,HZ],[W,HZ],[W,H],[375,H]]),fill:'#3f9fd8'},s);
     for(let y=HZ+20;y<H;y+=28)el('path',{d:`M${340+(y-HZ)*.25},${y} q10,-6 20,0 t20,0`,fill:'none',stroke:'#fff','stroke-width':2},s);}
-  if(mar==='acantilado'){el('rect',{x:fin,y:HZ,width:W-fin,height:H-HZ,fill:'#cdeefb'},s);
-    el('rect',{x:fin,y:175,width:W-fin,height:H-175,fill:'#3f9fd8'},s);
-    el('polygon',{points:pts([[fin-14,HZ],[fin+8,HZ],[fin+26,H],[fin-14,H]]),fill:'#a1887f',stroke:'#6d4c41','stroke-width':2},s);
-    for(let y=HZ+18;y<H;y+=22)el('line',{x1:fin-12,y1:y,x2:fin+8+(y-HZ)*.1,y2:y+3,stroke:'#6d4c41','stroke-width':1.5},s);
-    for(let y=195;y<H;y+=28)el('path',{d:`M${fin+40},${y} q10,-6 20,0 t20,0`,fill:'none',stroke:'#fff','stroke-width':2},s);}
+  if(mar==='acantilado'){el('rect',{x:fin-30,y:HZ,width:W-fin+30,height:H-HZ,fill:'#cdeefb'},s);
+    el('rect',{x:fin-30,y:220,width:W-fin+30,height:H-220,fill:'#3f9fd8'},s);
+    el('polygon',{points:pts([[fin-60,HZ],[fin-24,HZ],[fin+4,224],[fin+10,H],[fin-60,H]]),fill:'#a1887f',stroke:'#6d4c41','stroke-width':3},s);
+    for(let y=HZ+16;y<H;y+=18)el('line',{x1:fin-58,y1:y,x2:fin-24+Math.min(28,(y-HZ)*.27),y2:y+3,stroke:'#6d4c41','stroke-width':1.5},s);
+    for(let y=240;y<H;y+=24)el('path',{d:`M${fin+30},${y} q10,-6 20,0 t20,0`,fill:'none',stroke:'#fff','stroke-width':2},s);}
   // cultivo
   if(hay('cultivo')){const c=[[10,140],[118,140],[112,200],[4,200]];el('polygon',{points:pts(c),fill:'#e9d36b',stroke:'#a58d2a','stroke-width':2},s);
     for(let i=1;i<7;i++){const t=i/7;el('line',{x1:10+108*t,y1:140,x2:4+108*t,y2:200,stroke:'#7cb342','stroke-width':4},s);}}
@@ -493,8 +500,8 @@ function dibujarPaisaje(div){
   // fauna
   if(hay('fauna')){const t=texto(s,232,282,'🦌',{'font-size':34});t.setAttribute('role','img');}
   // letras (o nombres)
-  const POS={relieve:montana?[205,62]:[mar?40:370,mar?128:140],agua:[150,178],'vegetación':[66,250],fauna:[272,262],edificios:[232,142],
-    carretera:[28,223],puente:[204,258],'túnel':[38,108],cultivo:[60,170]};
+  const POS={relieve:montana?[205,62]:[mar?40:370,mar?128:140],agua:[150,178],'vegetación':[66,250],fauna:[232,240],edificios:[232,142],
+    carretera:[28,223],puente:[166,192],'túnel':[38,108],cultivo:[60,170]};
   const NOM={relieve:montana?'montañas':'llanura',agua:'río','vegetación':'árboles',fauna:'animal',edificios:'edificios',carretera:'carretera',puente:'puente','túnel':'túnel',cultivo:'cultivo'};
   for(const e in POS){if(e!=='relieve'&&!hay(e))continue;etiquetaEn(s,div,e,POS[e][0],POS[e][1],NOM[e],{'font-size':13});}
   div.appendChild(s);
@@ -520,7 +527,8 @@ function dibujarCostas(div){
       if(La)letra(g,132,95,La);if(Lc)letra(g,165,44,Lc);
       if(div.dataset.nombres){texto(g,158,32,'Costa alta',{'font-size':21,'font-weight':'bold'});texto(g,160,104,'acantilado',{'font-size':18});}
     }else{
-      el('polygon',{points:pts([[0,116],[60,118],[150,134],[150,200],[0,200]]),fill:'#9ccc65'},g);
+      el('polygon',{points:pts([[0,132],[150,134],[215,192],[215,200],[0,200]]),fill:'#d9c48a',opacity:.6},g);
+      el('polygon',{points:pts([[0,116],[60,118],[150,134],[0,134]]),fill:'#9ccc65'},g);
       el('polygon',{points:pts([[60,118],[150,134],[175,140],[150,146],[60,128]]),fill:'#f3dc9b'},g);
       el('rect',{x:20,y:98,width:6,height:18,fill:'#6d4c41'},g);el('circle',{cx:23,cy:94,r:11,fill:'#2e7d32'},g);
       const Lp=letraDe(div,'playa'),Lc=letraDe(div,'costa baja');
@@ -534,7 +542,7 @@ function dibujarCostas(div){
 // ---------- Formas del relieve de costa (vista desde arriba) ----------
 // <div class="formas-costa" data-letras="A=cabo;B=golfo" data-nombres="1"></div>
 // valores: cabo, península, istmo, golfo, bahía, isla, archipiélago
-const FORMAS_COSTA={'península':[56,150],istmo:[96,212],'bahía':[124,252],golfo:[252,268],cabo:[383,186],isla:[300,86],'archipiélago':[150,62]};
+const FORMAS_COSTA={'península':[56,150],istmo:[22,212],'bahía':[124,252],golfo:[252,268],cabo:[383,186],isla:[300,86],'archipiélago':[150,62]};
 function dibujarFormasCosta(div){
   const W=420,H=330;const s=svg(W,H);
   el('rect',{x:0,y:0,width:W,height:H,rx:14,fill:'#4aa8e0'},s);
@@ -550,7 +558,7 @@ function dibujarFormasCosta(div){
   // un poco de vida en tierra
   [[30,290],[380,290]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:9,fill:'#558b2f'},s));
   for(const f in FORMAS_COSTA){const [x,y]=FORMAS_COSTA[f];
-    if(f==='istmo'&&(letraDe(div,f)||div.dataset.nombres))el('line',{x1:63,y1:214,x2:x-12,y2:y,stroke:'#e4452c','stroke-width':2,'stroke-dasharray':'3 3'},s);
+    if(f==='istmo'&&(letraDe(div,f)||div.dataset.nombres))el('line',{x1:49,y1:212,x2:x+14,y2:y,stroke:'#e4452c','stroke-width':2,'stroke-dasharray':'3 3'},s);
     etiquetaEn(s,div,f,x,y,f,{'font-size':19});}
   rosaPequena(s,W-34,40,16);
   div.appendChild(s);
@@ -559,7 +567,7 @@ function dibujarFormasCosta(div){
 // ---------- Relieve de interior ----------
 // <div class="relieve" data-parte="montaña" data-letras="A=cima;B=valle"></div>   valores: montaña, cima, falda o ladera, pie, sierra, cordillera, colina, valle
 // <div class="relieve" data-parte="llanura" data-letras="A=meseta"></div>          valores: llanura, meseta, depresión (corte de lado)
-const RELIEVE_MONTANA={cordillera:[330,40],sierra:[300,112],'montaña':[58,196],cima:[106,52],'falda o ladera':[160,150],pie:[204,244],colina:[372,206],valle:[262,236]};
+const RELIEVE_MONTANA={cordillera:[200,32],sierra:[326,60],'montaña':[58,196],cima:[106,52],'falda o ladera':[160,150],pie:[204,244],colina:[372,206],valle:[248,196]};
 const RELIEVE_LLANURA={meseta:[86,64],llanura:[232,144],'depresión':[346,236]};
 function dibujarRelieve(div){
   const W=420,H=280;const s=svg(W,H);const llano=norm(div.dataset.parte||'')==='llanura';
@@ -568,7 +576,8 @@ function dibujarRelieve(div){
     const perfil=[[0,92],[150,92],[176,170],[285,170],[308,226],[384,226],[404,170],[420,170]];
     el('polygon',{points:pts(perfil.concat([[420,H],[0,H]])),fill:'#bc9b6a'},s);
     el('polyline',{points:pts(perfil),fill:'none',stroke:'#7cb342','stroke-width':8,'stroke-linejoin':'round'},s);
-    for(let y=120;y<H;y+=26)el('line',{x1:0,y1:y,x2:W,y2:y+4,stroke:'#a88654','stroke-width':1.5,opacity:.6},s);
+    const cid='tierra'+(++uid);const cp=el('clipPath',{id:cid},s);el('polygon',{points:pts(perfil.concat([[420,H],[0,H]]))},cp);
+    const gr=el('g',{'clip-path':`url(#${cid})`},s);for(let y=120;y<H;y+=26)el('line',{x1:0,y1:y,x2:W,y2:y+4,stroke:'#a88654','stroke-width':1.5,opacity:.6},gr);
     [[40,80],[110,80],[215,158],[255,158],[330,214],[362,214]].forEach(([x,y])=>{el('circle',{cx:x,cy:y-6,r:9,fill:'#2e7d32'},s);});
     for(const f in RELIEVE_LLANURA){const [x,y]=RELIEVE_LLANURA[f];etiquetaEn(s,div,f,x,y,f,{'font-size':19});}
   }else{
@@ -578,6 +587,8 @@ function dibujarRelieve(div){
     fila(95,60,10,'#b9c6d8',true);fila(110,50,9,'#a7b6cc',true);
     // sierra: montañas alineadas
     [[250,80],[300,72],[350,78],[400,84]].forEach(([x,y])=>el('polygon',{points:pts([[x-34,165],[x,y],[x+34,165]]),fill:'#9a8a6a',stroke:'#6b5a42','stroke-width':2},s));
+    // llave que abarca toda la sierra (son varias montañas alineadas)
+    if(letraDe(div,'sierra')||div.dataset.nombres)el('path',{d:'M222,72 L222,60 L412,60 L412,72',fill:'none',stroke:'#e4452c','stroke-width':3},s);
     // valle con río
     el('rect',{x:0,y:160,width:W,height:H-160,fill:'#9ccc65'},s);
     el('path',{d:'M300,166 C260,190 300,215 250,240 S230,270 210,280',fill:'none',stroke:'#3f9fd8','stroke-width':10,'stroke-linecap':'round'},s);
@@ -611,9 +622,9 @@ const ESPANA={
   'Pirineos':{grupo:'exterior',linea:[[-1.3,42.95],[0.0,42.72],[1.4,42.55],[2.8,42.4]],en:[0.7,42.95]},
   'sistema Ibérico':{grupo:'bordea',linea:[[-3.1,42.15],[-2.4,41.75],[-1.9,41.2],[-1.5,40.6],[-1.0,40.1]],en:[-2.2,40.95]},
   'cordillera Costero-Catalana':{grupo:'exterior',linea:[[2.7,41.95],[1.9,41.5],[1.0,41.05]],en:[2.3,41.25]},
-  'sistema Central':{grupo:'dentro',linea:[[-6.9,40.2],[-5.6,40.3],[-4.4,40.6],[-3.4,41.05]],en:[-4.9,40.15]},
+  'sistema Central':{grupo:'dentro',linea:[[-6.9,40.2],[-5.6,40.3],[-4.4,40.6],[-3.4,41.05]],en:[-5.3,40.75]},
   'montes de Toledo':{grupo:'dentro',linea:[[-5.4,39.5],[-4.0,39.55]],en:[-4.7,39.25]},
-  'Sierra Morena':{grupo:'bordea',linea:[[-6.9,38.1],[-5.5,38.25],[-4.2,38.35],[-2.8,38.45]],en:[-4.9,38.6]},
+  'Sierra Morena':{grupo:'bordea',linea:[[-6.9,38.1],[-5.5,38.25],[-4.2,38.35],[-2.8,38.45]],en:[-6.2,38.52]},
   'sistemas Béticos':{grupo:'exterior',en:[-3.0,37.45]},
   'cordillera Subbética':{grupo:'exterior',linea:[[-5.4,37.0],[-4.0,37.55],[-2.4,37.95],[-0.9,38.5]],en:[-1.5,38.05],parteDe:'sistemas Béticos'},
   'cordillera Penibética':{grupo:'exterior',linea:[[-5.1,36.6],[-3.6,36.95],[-2.4,37.1],[-1.6,37.35]],en:[-3.4,36.75],parteDe:'sistemas Béticos'},
@@ -636,7 +647,7 @@ function dibujarEspana(div){
   for(const k in ESPANA)if(ESPANA[k].mancha)el('polygon',{points:pts(P(ESPANA[k].mancha)),fill:'#7cc36b',stroke:'#3f8f35','stroke-width':1.5},s);
   el('polygon',{points:pts(P(PORTUGAL)),fill:'#e0e0e0',stroke:'#9e9e9e','stroke-width':1.5},s);
   for(const k in ESPANA)if(ESPANA[k].linea)el('polyline',{points:pts(P(ESPANA[k].linea)),fill:'none',stroke:'#8d5a2b','stroke-width':9,'stroke-linecap':'round','stroke-linejoin':'round'},s);
-  const rot={'font-size':12,'font-style':'italic',fill:'#1a5fa0','letter-spacing':1};
+  const rot={'font-size':15,'font-style':'italic',fill:'#1a5fa0','letter-spacing':1};
   texto(s,px(-5.2),py(43.85),'Mar Cantábrico',rot);texto(s,px(-9.0),py(39.9),'Océano',rot);texto(s,px(-9.0),py(39.6),'Atlántico',rot);
   texto(s,px(1.6),py(38.1),'Mar',rot);texto(s,px(1.6),py(37.8),'Mediterráneo',rot);
   texto(s,px(-8.0),py(39.0),'PORTUGAL',{'font-size':11,fill:'#757575','font-weight':'bold'});texto(s,px(1.6),py(43.5),'FRANCIA',{'font-size':11,fill:'#757575','font-weight':'bold'});
@@ -647,7 +658,7 @@ function dibujarEspana(div){
     const ley=document.createElement('div');ley.className='leyenda-espana';let n=0;
     GRUPOS_ESPANA.forEach(([g,tit,col])=>{const h=document.createElement('p');h.innerHTML='<b></b>';h.firstChild.textContent=tit;const ul=document.createElement('ul');
       for(const k in ESPANA){if(ESPANA[k].grupo!==g||ESPANA[k].parteDe)continue;n++;const [lo,la]=ESPANA[k].en;
-        const c=el('g',{class:'numero'},s);el('circle',{cx:px(lo),cy:py(la),r:12,fill:col,stroke:'#fff','stroke-width':2},c);texto(c,px(lo),py(la)+5,String(n),{'font-size':14,'font-weight':'bold',fill:'#fff'});
+        const c=el('g',{class:'numero'},s);el('circle',{cx:px(lo),cy:py(la),r:16,fill:col,stroke:'#fff','stroke-width':2},c);texto(c,px(lo),py(la)+6,String(n),{'font-size':18,'font-weight':'bold',fill:'#fff'});
         const li=document.createElement('li');li.innerHTML='<span class="n"></span> ';li.firstChild.textContent=n;li.firstChild.style.background=col;li.appendChild(document.createTextNode(k));ul.appendChild(li);}
       ley.appendChild(h);ley.appendChild(ul);});
     div.appendChild(s);div.appendChild(ley);rosaPequena(s,W-40,H-44,16);return;
