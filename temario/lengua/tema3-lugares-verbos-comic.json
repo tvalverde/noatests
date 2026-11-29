@@ -1,0 +1,59 @@
+{
+  "materia": "lengua",
+  "tema": "tema3-lugares-verbos-comic",
+  "libro": "Lengua castellana y literatura 3.º Primaria (Anaya). Tema 3: «Describir lugares» (final), «Por un futuro verde» y «Me suena ese cómic»",
+  "paginas": "67-89",
+  "estado": "pendiente",
+  "revisado_el": null,
+  "notas_revision": "",
+  "resumen": "El texto descriptivo de lugares y sus partes, palabras para explicar dónde están las cosas; el verbo en pasado, presente y futuro y las expresiones temporales; sinónimos y antónimos; ca, co, cu / que, qui y za, zo, zu / ce, ci; el cómic, su estructura y sus elementos. Las páginas 60 a 66 no estaban entre las fotos.",
+  "contenidos": {
+    "lugar": {
+      "paginas": "67-71",
+      "que": "Partes de la descripción de un lugar (¿Dónde está? ¿Cómo es? ¿Qué hay o qué tiene? ¿Por qué te gusta? ¿Cómo está conservado?) con las fórmulas de la plantilla de «Nuestro reto» (p. 69) y «En resumen» (p. 71); palabras para situar (encima/debajo, a la derecha/izquierda…, actividad 5 de la p. 67); vocabulario para describir lugares de la actividad 6 (p. 68)."
+    },
+    "tiempo-verbal": {
+      "paginas": "74-75, 77-79",
+      "que": "Los verbos indican el tiempo en el que ocurre una acción: pasado, presente y futuro (definiciones de «En resumen», p. 77); expresiones temporales; clasificar verbos según su tiempo (actividad 6 de la p. 75 y Repasamos 3); escribir oraciones en pasado y en futuro (actividad 4); completar con el tiempo adecuado (Repasamos 2); el intruso (Repasamos 6). Solo verbos regulares."
+    },
+    "sinonimos": {
+      "paginas": "76-79",
+      "que": "Sinónimos (significados iguales o parecidos) y antónimos (significados opuestos o contrarios) con los ejemplos y el juego de las doctoras Sigolacorriente y Llevolacontraria de «Nuestro reto» (p. 76); sustituir palabras (actividad 9); parejas de antónimos (Repasamos 5)."
+    },
+    "ortografia": {
+      "paginas": "80-81",
+      "que": "Laboratorio ortográfico: el sonido k se escribe con c (ca, co, cu) y con qu (que, qui); el sonido z, con z (za, zo, zu) y con c (ce, ci). Clasificar palabras por su sonido y palabras con errores frecuentes ordenando sílabas (bicicleta, excursión, cueva)."
+    },
+    "comic": {
+      "paginas": "82-89",
+      "que": "En los cómics se combinan dibujos y texto para contar historias; estructura inicio, nudo y desenlace; elementos: viñeta, cuadro de texto, bocadillo de pensamiento y bocadillo de diálogo (definiciones de «En resumen», p. 89, y plantilla de «Nuestro reto», p. 88)."
+    }
+  },
+  "numeros": {
+    "maximo": 10,
+    "decimales": false
+  },
+  "prohibido": [
+    "pretérito",
+    "imperfecto",
+    "condicional",
+    "subjuntivo",
+    "imperativo",
+    "gerundio",
+    "participio",
+    "adjetivo",
+    "sustantivo",
+    "homónimo",
+    "polisemia",
+    "tilde",
+    "aguda",
+    "llana",
+    "esdrújula",
+    "diptongo",
+    "onomatopeya",
+    "Lorax",
+    "Sigo la corriente"
+  ],
+  "fuera_de_temario": "Datos de las lecturas (la playa de María, el cuento de Félix, el cómic «Un bosque para el futuro», la poesía «Eco y lógico»); verbos irregulares; actividades de opinión y de buscar información.",
+  "guia": "Lo que hay que aprender sale de «En resumen» (pp. 71, 77 y 89), «Repasamos» (pp. 78-79), «Nuestro reto» (pp. 69, 76 y 87-88) y el «Laboratorio ortográfico» (pp. 80-81). Las lecturas son contexto: se practica con lugares, verbos y cómics nuevos."
+}

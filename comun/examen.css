@@ -131,3 +131,11 @@ body.entregado .explica{display:block}
 .leyenda-espana ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 12px}
 .leyenda-espana .n{display:inline-block;min-width:22px;height:22px;line-height:22px;border-radius:50%;color:#fff;font-weight:800;text-align:center;font-size:.8rem}
 .anagrama{font-weight:800;letter-spacing:3px;background:#fff3cd;border:2px dashed #f7a823;padding:1px 6px;border-radius:8px;white-space:nowrap}
+/* Lengua: escena con cuadrícula para las palabras de posición */
+.escena-rejilla{display:grid;gap:4px;max-width:420px;margin:8px auto;background:#cdeefb;border-radius:14px;padding:6px}
+.escena-celda{min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px}
+.escena-celda.suelo{background:#bfe3a0}
+.escena-emoji{font-size:2.1rem;line-height:1.1}
+.escena-nombre{font-size:.8rem;font-weight:700;color:#333;background:rgba(255,255,255,.8);border-radius:6px;padding:0 4px}
+.fila .frase{display:block;margin-bottom:4px}
+.fila[data-lugar] .opcion{padding:6px 11px;min-height:40px;font-size:.95rem;margin:3px 4px 3px 0}
