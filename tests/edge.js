@@ -153,7 +153,23 @@ console.log('4. Dibujos con datos extremos');
     if(/NaN|undefined|Infinity/.test(xml)){fallo('dibujo "'+nombre+'" contiene NaN/undefined/Infinity');todos=false;}
     [...svgs].forEach(s=>{const vb=s.getAttribute('viewBox').split(' ').map(Number);if(!(vb[2]>0&&vb[3]>0)){fallo('dibujo "'+nombre+'" con viewBox inválido '+s.getAttribute('viewBox'));todos=false;}});
   }
-  if(todos)bien(casos.length+' dibujos con datos extremos se pintan sin NaN ni errores');
+  // dibujos de sociales de la unidad 2
+  const casosSoc=[
+    ['paisaje sin elementos','<div class="paisaje"></div>'],
+    ['paisaje llanura con acantilado y túnel (sin montañas)','<div class="paisaje" data-relieve="llanura" data-mar="acantilado" data-elementos="túnel,carretera" data-letras="A=túnel;B=relieve"></div>'],
+    ['costas con una letra','<div class="costas" data-letras="A=playa"></div>'],
+    ['formas de costa sin letras','<div class="formas-costa"></div>'],
+    ['relieve sin parte','<div class="relieve"></div>'],
+    ['mapa de España con números','<div class="espana" data-numeros="1"></div>'],
+    ['mapa de España con letra desconocida','<div class="espana" data-letras="A=Teide;B=sistemas Béticos"></div>'],
+  ];
+  for(const [nombre,html] of casosSoc){
+    const dom=new JSDOM('<main>'+html+'</main>',{url:'https://x.test/noatests/s/',runScripts:'outside-only'});const w=dom.window;
+    try{w.eval(fs.readFileSync(path.join(raiz,'sociales/dibujos.js'),'utf8'));}catch(e){fallo('dibujo "'+nombre+'" lanza error: '+e.message);todos=false;continue;}
+    if(w.document.querySelectorAll('svg').length!==1){fallo('dibujo "'+nombre+'" no se pinta');todos=false;continue;}
+    if(/NaN|undefined|Infinity/.test(w.document.querySelector('main').innerHTML)){fallo('dibujo "'+nombre+'" contiene NaN/undefined/Infinity');todos=false;}
+  }
+  if(todos)bien((casos.length+casosSoc.length)+' dibujos con datos extremos se pintan sin NaN ni errores');
   // la recta con letras fuera de rango la detecta el test de coherencia (tests/run.js), no el dibujo
 }
 // =====================================================================
@@ -330,7 +346,7 @@ console.log('9. Mantenimiento: catálogo, versiones y generadores');
   }
   // los generadores reproducen exactamente los exámenes publicados (nadie los ha editado a mano por separado)
   const {execFileSync}=require('child_process');
-  for(const [gen,dir] of [['generar-sociales-tema1.py','sociales/tema1-como-encontrar-lugares'],['generar-ingles-unit2.py','ingles/unit2-eat-well'],['generar-lengua-tema2.py','lengua/tema2-animales'],['generar-mates-temas4-5.py','matematicas/temas4-5-sumar-restar-y-problemas']]){
+  for(const [gen,dir] of [['generar-sociales-tema1.py','sociales/tema1-como-encontrar-lugares'],['generar-sociales-tema2.py','sociales/tema2-centinelas-de-paisajes'],['generar-ingles-unit2.py','ingles/unit2-eat-well'],['generar-lengua-tema2.py','lengua/tema2-animales'],['generar-mates-temas4-5.py','matematicas/temas4-5-sumar-restar-y-problemas']]){
     const antes={};for(const e of fs.readdirSync(path.join(raiz,dir)).filter(f=>/^examen\d+$/.test(f)))antes[e]=fs.readFileSync(path.join(raiz,dir,e,'index.html'),'utf8');
     let distinto=[];
     try{execFileSync('python3',[path.join(raiz,'herramientas',gen)],{stdio:'pipe'});

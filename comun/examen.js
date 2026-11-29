@@ -3,6 +3,8 @@
    - <input type="text" data-r="respuesta">            → hueco. Los números deben escribirse con punto de millar (1.234).
    - <span class="grupo" data-r="opción"> con .opcion   → elegir una opción.
    - <div class="grid" data-start="f,c" data-dest="f,c" data-label="M"> → cuadrícula 6x6, tocar la casilla destino.
+   - <section class="repasa"> o <details class="repasa"> con .repasa-cuerpo → recuadro para repasar antes de empezar (con 🔊).
+   - <p class="explica"> dentro de una pregunta → por qué es así; solo se ve (y se lee) después de entregar.
    Una pregunta (.pregunta) cuenta como acertada solo si todo lo que contiene está bien.
    El último intento se guarda en localStorage y se permite UNA corrección por intento.
    La clave de localStorage empieza por "noatests-mates:" en todas las materias por compatibilidad con los datos ya guardados y la nube. */
@@ -63,7 +65,7 @@ function marcar(r,c){
 const EMOJI=/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\uFE0F\u200D\u20E3]/gu;
 function textoParaLeer(el){
   const c=el.cloneNode(true);
-  c.querySelectorAll('input,button,.pista-txt,[role=img],.comida,svg,[data-no-leer]').forEach(x=>x.remove());
+  c.querySelectorAll('input,button,.pista-txt,[role=img],.comida,svg,[data-no-leer],.explica').forEach(x=>x.remove());
   c.querySelectorAll('.raya').forEach(x=>x.replaceWith(' … '));
   return c.textContent.replace(EMOJI,'').replace(/\s+/g,' ').trim();
 }
@@ -71,8 +73,13 @@ function leerPregunta(q){
   const h=q.querySelector('h2');const partes=[];
   if(h)partes.push(textoParaLeer(h).replace(/^\d+\s*/,''));
   q.querySelectorAll('.fila,label').forEach(e=>{const t=textoParaLeer(e);if(t)partes.push(t.replace(/[<>]/g,m=>m==='>'?' mayor que ':' menor que '));});
+  // la explicación solo se lee cuando ya se ve (después de entregar)
+  const ex=q.querySelector('.explica');if(ex&&document.body.classList.contains('entregado'))partes.push(ex.textContent.replace(EMOJI,'').replace(/\s+/g,' ').trim());
   return partes.filter(Boolean).join('. ');
 }
+// Recuadro «Repasa» (antes de las preguntas): se lee entero, sin dibujos
+function leerRepasa(r){const c=r.querySelector('.repasa-cuerpo')||r;return [...c.querySelectorAll('h3,p,li')].map(textoParaLeer).filter(Boolean).join('. ');}
+window.__noatestsLeerRepasa=leerRepasa;
 window.__noatestsLeer=leerPregunta;
 // Botón de leer en voz alta en cada pregunta
 if('speechSynthesis' in window){
@@ -84,6 +91,12 @@ if('speechSynthesis' in window){
       const u=new SpeechSynthesisUtterance(leerPregunta(q));u.lang=document.documentElement.dataset.voz||'es-ES'/* las páginas de inglés ponen <html data-voz="en-GB"> */;u.rate=0.9;speechSynthesis.speak(u);
     });
     h.appendChild(b);
+  });
+  document.querySelectorAll('.repasa').forEach(r=>{
+    const c=r.querySelector('.repasa-cuerpo');if(!c)return;
+    const b=document.createElement('button');b.type='button';b.className='leer';b.title='Leer en voz alta';b.textContent='🔊';
+    b.addEventListener('click',()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(leerRepasa(r));u.lang=document.documentElement.dataset.voz||'es-ES';u.rate=0.9;speechSynthesis.speak(u);});
+    c.insertBefore(b,c.firstChild);
   });
 }
 
@@ -168,6 +181,8 @@ function huecosSinContestar(q){
   return v;
 }
 function actualizarProgreso(){
+  // las explicaciones (.explica) solo se ven después de entregar: al corregir, al repasar y con las soluciones
+  document.body.classList.toggle('entregado',modo!=='intento');
   let hechas=0;const res={ok:0,medias:0,mal:0};let corregido=false;
   preguntas.forEach((q,k)=>{
     const p=puntos[k];p.classList.remove('hecha','ok','medias','mal');

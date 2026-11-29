@@ -40,9 +40,9 @@
       "nombre": "Ciencias Sociales",
       "color": "#3aa655",
       "evaluable": true,
-      "descripcion": "La Tierra, mapas, planos y orientarse",
+      "descripcion": "La Tierra, mapas, planos, paisajes y relieve",
       "icono": "🌍",
-      "contenidos": {"tierra": "La Tierra y sus movimientos", "estaciones": "Las estaciones", "globo": "El globo terráqueo", "planisferio": "Planisferios y continentes", "mapas": "Mapas", "planos": "Planos", "orientacion": "Orientarse"},
+      "contenidos": {"tierra": "La Tierra y sus movimientos", "estaciones": "Las estaciones", "globo": "El globo terráqueo", "planisferio": "Planisferios y continentes", "mapas": "Mapas", "planos": "Planos", "orientacion": "Orientarse", "paisaje": "Qué es un paisaje y por qué cambia", "elementos": "Paisajes naturales y artificiales", "tipos-paisaje": "Paisajes de interior y de costa", "relieve-costa": "Relieve de costa", "relieve-interior": "Relieve de interior", "relieve-espana": "Relieve de España"},
       "temas": [
         {
           "id": "tema1-como-encontrar-lugares",
@@ -52,6 +52,22 @@
             {"id": "examen1", "nombre": "Ejercicio 1", "descripcion": "Ficha de la Tierra, Sol y Luna, día y noche, árboles en cada estación, globo terráqueo, globo o planisferio, elementos del mapa, barrio de Noa, salida del sol y brújula"},
             {"id": "examen2", "nombre": "Ejercicio 2", "descripcion": "Verdadero o falso, completar el texto, fechas y estaciones, dos árboles, hemisferios, continentes en el planisferio, tipos de mapa, ¿plano o mapa?, plano del hospital y estrella polar"},
             {"id": "examen3", "nombre": "Ejercicio 3", "descripcion": "Rotación y traslación, día y noche, estaciones y sus fechas, globo terráqueo, Nerea, Víctor, Manuela y Daniel, elementos del mapa, mapa del tiempo, colocar edificios en el plano, umbría y solana"}
+          ]
+        },
+        {
+          "id": "tema2-centinelas-de-paisajes",
+          "nombre": "Unidad 2 · Centinelas de paisajes",
+          "descripcion": "Paisajes naturales y artificiales, de interior y de costa, formas del relieve y relieve de España",
+          "examenes": [
+            {"id": "examen1", "nombre": "Paisajes 1 · Aprende", "descripcion": "Qué es un paisaje, causas naturales y artificiales, elementos del paisaje, interior o costa, costa alta y baja (con recuadro para repasar)"},
+            {"id": "examen2", "nombre": "Paisajes 2 · Practica", "descripcion": "Causas humanas, elementos naturales y artificiales, playa y acantilado, relieve de montaña"},
+            {"id": "examen3", "nombre": "Paisajes 3 · ¿Lo sabes?", "descripcion": "Sin ayuda: escribir definiciones, causas, elementos del paisaje, costa alta y baja"},
+            {"id": "examen4", "nombre": "Relieve 1 · Aprende", "descripcion": "Qué es el relieve, cabo, golfo, bahía, península, istmo, isla, archipiélago, partes de la montaña, colina, valle, sierra, meseta y depresión (con recuadro para repasar)"},
+            {"id": "examen5", "nombre": "Relieve 2 · Practica", "descripcion": "Definiciones de las formas del relieve de costa y de interior, montaña o llanura, costa o interior"},
+            {"id": "examen6", "nombre": "Relieve 3 · ¿Lo sabes?", "descripcion": "Sin ayuda: escribir el nombre de cada forma del relieve"},
+            {"id": "examen7", "nombre": "España 1 · Aprende", "descripcion": "La Meseta, sistemas que la bordean, sistemas exteriores y depresiones en el mapa (con recuadro para repasar)"},
+            {"id": "examen8", "nombre": "España 2 · Practica", "descripcion": "Adivinanzas de letras, norte, sur, este y oeste, entre qué sistemas están las depresiones y el viaje de la ardilla"},
+            {"id": "examen9", "nombre": "España 3 · ¿Lo sabes?", "descripcion": "Sin ayuda: escribir los nombres en el mapa, adivinanzas y situar los sistemas"}
           ]
         }
       ]

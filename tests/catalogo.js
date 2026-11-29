@@ -64,7 +64,7 @@ const store={
   let ts=tarjetas(d);
   if(ts.length!==cat.materias.length)fallo('resumen: '+ts.length+' materias en vez de '+cat.materias.length);
   const tarjetaDe=nombre=>ts.find(a=>txt(a).startsWith(nombre));
-  if(!/Ciencias Sociales.*0 de 3 ejercicios hechos/.test(txt(tarjetaDe('Ciencias Sociales'))))fallo('resumen: tarjeta de sociales: '+txt(tarjetaDe('Ciencias Sociales')));
+  if(!/Ciencias Sociales.*0 de 12 ejercicios hechos/.test(txt(tarjetaDe('Ciencias Sociales'))))fallo('resumen: tarjeta de sociales: '+txt(tarjetaDe('Ciencias Sociales')));
   if(!/Matemáticas.*2 de 10 ejercicios hechos.*media 8,00/.test(txt(ts[0])))fallo('resumen: tarjeta de mates: '+txt(ts[0]));
   if(!/último: Ejercicio 3, 18 oct/.test(txt(ts[0])))fallo('resumen: no indica el último examen hecho: '+txt(ts[0]));
   if(!/Arts.*1 de 1 con dibujos.*sin nota/.test(txt(tarjetaDe('Arts'))))fallo('resumen: tarjeta de Arts: '+txt(tarjetaDe('Arts')));

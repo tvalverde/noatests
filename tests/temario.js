@@ -2,7 +2,7 @@
    Para cada pregunta, con los dibujos ya pintados (lo que ve la niña, también el texto de los SVG):
    - su contenido (data-tipo) está en el temario del tema
    - ningún número supera el máximo del temario, y no hay decimales si el temario no los incluye
-   - no aparece ninguna palabra prohibida (contenidos de otros temas o cursos), comparando sin tildes ni mayúsculas y al principio de palabra
+   - no aparece ninguna palabra prohibida (contenidos de otros temas o cursos), comparando sin tildes ni mayúsculas y al principio de palabra (tampoco en el recuadro Repasa)
    Además: cada tema con ejercicios tiene temario; las páginas de cada contenido están dentro de las del tema;
    cada contenido del temario tiene nombre en catalogo.json; el estado de revisión es válido.
    Uso: node tests/temario.js */
@@ -41,6 +41,9 @@ for(const m of cat.materias.filter(m=>m.evaluable)){
       const html=fs.readFileSync(path.join(raiz,rel),'utf8').replace(/<script src="[^"]*"><\/script>/g,'');
       const dom=new JSDOM(html,{runScripts:'outside-only'});const w=dom.window;
       const dib=path.join(raiz,m.id,'dibujos.js');if(fs.existsSync(dib))w.eval(fs.readFileSync(dib,'utf8'));
+      // el recuadro Repasa tampoco puede traer palabras vigiladas
+      w.document.querySelectorAll('.repasa').forEach(r=>{const tn=norm(r.textContent);
+        for(const p of prohibidas){const pe=p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const re=new RegExp(/^[a-z0-9ñ]/.test(p)?'(^|[^a-z0-9ñ])'+pe:pe);if(re.test(tn))fallo(e.id+' Repasa: aparece "'+p+'", que está fuera del temario');}});
       w.document.querySelectorAll('.pregunta').forEach((q,i)=>{
         preguntasVistas++;const P=e.id+' pregunta '+(i+1)+': ';
         if(!tm.contenidos[q.dataset.tipo])fallo(P+'el contenido "'+q.dataset.tipo+'" no está en el temario del tema');

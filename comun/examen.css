@@ -108,3 +108,26 @@ input.vacio,.grupo.vacio,.grid.vacio{animation:latido 1.2s ease-in-out 3;box-sha
 #velo.recien #caja{pointer-events:none}
 main{padding-bottom:90px} /* que el botón flotante "Ver resultado" no tape la última pregunta */
 @media (max-width:400px){#progreso .puntos{gap:4px}#progreso .punto{width:28px;height:28px;font-size:.8rem}}
+
+/* Recuadro «Repasa» antes de las preguntas y explicación de cada pregunta después de entregar */
+.repasa{background:#fffdf3;border:3px solid #f7d21c;border-radius:16px;padding:14px 16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.repasa>h2,.repasa>summary{margin:0;font-size:1.15rem;font-weight:800}
+.repasa>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;list-style:none}
+.repasa>summary::-webkit-details-marker{display:none}
+.repasa>summary::after{content:'▾';margin-left:auto;font-size:1.3rem;transition:transform .2s}
+.repasa[open]>summary::after{transform:rotate(180deg)}
+.repasa-cuerpo{position:relative;padding-top:6px}
+.repasa-cuerpo>button.leer{position:absolute;right:0;top:-38px}
+.repasa>summary+.repasa-cuerpo>button.leer{top:-44px;right:34px}
+.repasa h3{font-size:1rem;margin:14px 0 4px;color:#7a5a00}
+.repasa p{margin:6px 0}
+.repasa ul{margin:4px 0;padding-left:22px}
+.repasa li{margin:4px 0}
+.explica{display:none;margin:12px 0 0;padding:10px 12px;background:#eef7ff;border-left:5px solid var(--azul);border-radius:10px;font-size:.98rem}
+body.entregado .explica{display:block}
+.pregunta.ok .explica{background:#eef9ee;border-left-color:var(--verde)}
+.leyenda-espana{font-size:.95rem;margin:4px 0 0}
+.leyenda-espana p{margin:8px 0 2px}
+.leyenda-espana ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 12px}
+.leyenda-espana .n{display:inline-block;min-width:22px;height:22px;line-height:22px;border-radius:50%;color:#fff;font-weight:800;text-align:center;font-size:.8rem}
+.anagrama{font-weight:800;letter-spacing:3px;background:#fff3cd;border:2px dashed #f7a823;padding:1px 6px;border-radius:8px;white-space:nowrap}

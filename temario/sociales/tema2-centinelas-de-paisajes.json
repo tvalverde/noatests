@@ -1,0 +1,72 @@
+{
+  "materia": "sociales",
+  "tema": "tema2-centinelas-de-paisajes",
+  "libro": "Ciencias Sociales 3.º Primaria (Anaya). Unidad 2 «Centinelas de paisajes», puntos 1, 2 y 3",
+  "paginas": "26-37",
+  "estado": "pendiente",
+  "revisado_el": null,
+  "notas_revision": "",
+  "resumen": "Qué es un paisaje y por qué cambia (causas naturales y artificiales), paisajes naturales y artificiales y sus elementos, paisajes de interior (montaña y llanura) y de costa (alta y baja), formas del relieve de costa y de interior, y el relieve interior de España (Meseta, sistemas que la bordean, sistemas exteriores y depresiones). Los puntos 4, 5 y 6 de la unidad no entran todavía.",
+  "contenidos": {
+    "paisaje": {
+      "paginas": "28-29",
+      "que": "Definición de paisaje (gran extensión de terreno que puede observarse desde un lugar determinado); los paisajes cambian con el paso del tiempo por causas naturales (terremotos, erupciones volcánicas, sequías prolongadas, erosión por viento, lluvia, hielo) y artificiales (carreteras, vías de ferrocarril, puentes, edificios, pueblos y ciudades, molinos eólicos, presas, deforestación); actividad 1: qué causas humanas pueden modificar un paisaje."
+    },
+    "elementos": {
+      "paginas": "30-31",
+      "que": "Paisajes naturales (no modificados por las personas) y artificiales (modificados por las personas); para saberlo nos fijamos en sus elementos: naturales (vegetación o flora, fauna, agua: ríos, mares, lagos; relieve: montañas, valles) y artificiales (edificios, carreteras, puentes, túneles, zonas de cultivo); actividades 3 y 4 (cómo saber si un paisaje es natural o artificial, lista de elementos de una imagen)."
+    },
+    "tipos-paisaje": {
+      "paginas": "31",
+      "que": "Paisajes de interior (lejos del mar; relieve de montaña, elevado, o de llanura, plano) y de costa (cerca del mar; costa baja: terreno al mismo nivel que el mar, playas; costa alta: terreno elevado por encima del mar, acantilados)."
+    },
+    "relieve-costa": {
+      "paginas": "31-33, 35",
+      "que": "El relieve es el conjunto de las diferentes formas del terreno, distintas en la costa y en el interior. Formas de costa: cabo, península e istmo, golfo, bahía, isla y archipiélago (con las definiciones del libro); actividad 4 de la p. 35: clasificar formas en costa o interior (incluye acantilado)."
+    },
+    "relieve-interior": {
+      "paginas": "34-35",
+      "que": "Relieve de montaña: montaña (gran elevación del terreno; cima, falda o ladera y pie), sierra (montañas alineadas), cordillera (sierras alineadas), colina (más baja que la montaña y redondeada), valle (terreno más o menos llano entre montañas, normalmente con un río). Relieve de llanura: llanura (gran superficie plana), meseta (extensión llana elevada), depresión (llanura por debajo del terreno que la rodea). Actividad 1 de la p. 35: diferencia entre el relieve de interior y el de costa."
+    },
+    "relieve-espana": {
+      "paginas": "36-37",
+      "que": "El relieve interior de España: meseta central, cuatro sistemas que la bordean (montes de León, cordillera Cantábrica, sistema Ibérico, Sierra Morena), cinco exteriores (macizo Galaico, montes Vascos, Pirineos —separan la Península de Francia—, cordillera Costero-Catalana, sistemas Béticos —cordilleras Subbética y Penibética—) y dos depresiones (Ebro y Guadalquivir). El sistema Central divide la Meseta en submeseta norte y sur; los montes de Toledo están dentro. Actividades: adivinar formas con letras desordenadas, nombrar los sistemas exteriores, entre qué sistemas están las depresiones, describir posiciones con norte/sur/este/oeste y el viaje de la ardilla del macizo Galaico a los Pirineos."
+    }
+  },
+  "numeros": {
+    "maximo": 10,
+    "decimales": false
+  },
+  "prohibido": [
+    "Baleares",
+    "Canarias",
+    "Mulhacén",
+    "Teide",
+    "Aneto",
+    "Sierra Nevada",
+    "Duero",
+    "Tajo",
+    "Guadiana",
+    "Miño",
+    "Júcar",
+    "comunidad autónoma",
+    "provincia",
+    "capital",
+    "golfo de ",
+    "cabo de ",
+    "bahía de",
+    "desembocadura",
+    "afluente",
+    "clima",
+    "ecosistema",
+    "desertificación",
+    "especie",
+    "altitud",
+    "km",
+    "rotación",
+    "traslación",
+    "estación"
+  ],
+  "fuera_de_temario": "Los puntos 4 (costa de España), 5 (paisajes de la comunidad) y 6 (cuidar los paisajes) de la unidad; los «¡Toma nota!» con datos (especies, desertificación, bosques); las actividades de buscar información (punto más alto, paisajes del entorno); la reflexión sobre Sierra Nevada.",
+  "guia": "En sociales lo que hay que aprender está en los cuadros de teoría y en las actividades de cada punto (pp. 29, 31, 35 y 37). Esta unidad aún no tiene «En resumen» ni «Repasamos» entre las fotos (vienen al final de la unidad, después del punto 6). Los datos de los «¡Toma nota!» y de las fotos no se preguntan."
+}
