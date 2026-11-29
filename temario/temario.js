@@ -8,7 +8,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const miles=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const fechaES=iso=>{try{return new Date(iso).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});}catch(e){return iso;}};
 const pags=p=>(/[-,]/.test(String(p))?'páginas ':'página ')+p;
-const json=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();});
+const json=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();});
 const texto=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.text();});
 
 // Preguntas de un ejercicio: número, contenido y enunciado (sin el número)

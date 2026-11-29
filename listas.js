@@ -34,7 +34,7 @@ function tarjeta(href,titulo,desc,color,extra,clase){
 }
 function examenesDe(m){const r=[];m.temas.forEach(t=>t.examenes.forEach(e=>r.push({t,e,ruta:rutaDe(m,t,e)})));return r;}
 
-fetch(RAIZ+'catalogo.json').then(r=>r.json()).then(cat=>{
+fetch(RAIZ+'catalogo.json',{cache:'no-cache'}).then(r=>r.json()).then(cat=>{
   const tipo=main.dataset.lista;let html='';
   if(tipo==='portada'){
     html+='<p class="saludo">¡Hola, Noa! 👋 ¿Qué te apetece hacer hoy?</p>';

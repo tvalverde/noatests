@@ -212,7 +212,7 @@ function pintar(){
 window.addEventListener('hashchange',pintar);
 
 const bajada=(window.noatestsSync&&window.noatestsSync.activo()&&navigator.onLine)?window.noatestsSync.bajar().catch(()=>0):Promise.resolve(0);
-bajada.then(()=>fetch(RAIZ+'catalogo.json')).then(r=>r.json()).then(cat=>{CAT=cat;pintar();})
+bajada.then(()=>fetch(RAIZ+'catalogo.json',{cache:'no-cache'})).then(r=>r.json()).then(cat=>{CAT=cat;pintar();})
   .catch(()=>{document.getElementById('contenido').innerHTML='<div class="vacio">No se ha podido cargar el catálogo.</div>';});
 window.__noatestsNotas={resolver,pintar};
 })();
