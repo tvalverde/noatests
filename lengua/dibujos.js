@@ -3,6 +3,7 @@
    <div class="escena" data-filas="3" data-cols="4" data-cosas="0,1,pájaro;1,1,casa;1,2,conejo"></div>
         cuadrícula de un paisaje (fila 0 arriba, columna 0 a la izquierda) con un dibujo y su nombre en cada casilla.
         Sirve para «encima/debajo» (misma columna, casillas pegadas) y «a la izquierda/a la derecha» (misma fila, pegadas).
+   <div class="comic" data-nombres="1"></div>  con números y la lista de nombres debajo
    <div class="comic" data-letras="A=viñeta;B=cuadro de texto;C=bocadillo de diálogo;D=bocadillo de pensamiento"></div>
         tira de dos viñetas con un cuadro de texto, un bocadillo de diálogo y uno de pensamiento; la letra va en cada elemento
 */
@@ -17,7 +18,7 @@ function letraDe(div,valor){const l=letras(div).find(x=>norm(x.valor)===norm(val
 function letra(s,x,y,L){const g=el('g',{class:'letra'},s);el('circle',{cx:x,cy:y,r:17,fill:'#fff',stroke:'#e4452c','stroke-width':3},g);texto(g,x,y+7,L,{'font-size':21,'font-weight':'bold',fill:'#e4452c'});return g;}
 
 // ---------- Escena para las palabras de posición ----------
-const COSAS={'pájaro':'🐦','casa':'🏠','conejo':'🐇','árbol':'🌳','roca':'🪨','flor':'🌸','nube':'☁️','seta':'🍄','zorro':'🦊','sol':'☀️','barca':'⛵','pez':'🐟','tortuga':'🐢','banco':'🪑','perro':'🐕','mariposa':'🦋'};
+const COSAS={'pájaro':'🐦','casa':'🏠','conejo':'🐇','árbol':'🌳','roca':'🪨','flor':'🌸','nube':'☁️','seta':'🍄','zorro':'🦊','sol':'☀️','barca':'⛵','pez':'🐟','tortuga':'🐢','silla':'🪑','perro':'🐕','mariposa':'🦋'};
 function dibujarEscena(div){
   const F=+div.dataset.filas||3,C=+div.dataset.cols||4;
   const t=document.createElement('div');t.className='escena-rejilla';t.style.gridTemplateColumns=`repeat(${C},1fr)`;t.setAttribute('aria-hidden','true');
@@ -29,7 +30,7 @@ function dibujarEscena(div){
 }
 
 // ---------- Tira de cómic con sus elementos ----------
-const ELEMENTOS={'viñeta':[12,150],'cuadro de texto':[196,40],'bocadillo de diálogo':[150,140],'bocadillo de pensamiento':[388,96]};
+const ELEMENTOS={'viñeta':[30,244],'cuadro de texto':[160,36],'bocadillo de diálogo':[150,140],'bocadillo de pensamiento':[388,96]};
 function dibujarComic(div){
   const W=460,H=280;const s=el('svg',{viewBox:`0 0 ${W} ${H}`,width:'100%',style:`max-width:${W}px;display:block;margin:8px auto`});
   el('rect',{x:0,y:0,width:W,height:H,rx:10,fill:'#fff'},s);
@@ -51,6 +52,11 @@ function dibujarComic(div){
   texto(s,346,64,'¡Qué hambre!',{'font-size':17});
   [[330,112,7],[324,128,5],[320,142,3.5]].forEach(([cx,cy,r])=>el('circle',{cx,cy,r,fill:'#fff',stroke:'#333','stroke-width':2},s));
   for(const e in ELEMENTOS){const L=letraDe(div,e);if(L)letra(s,ELEMENTOS[e][0],ELEMENTOS[e][1],L);}
+  // con data-nombres: un número azul en cada elemento y, debajo, la lista con sus nombres (para repasar)
+  if(div.dataset.nombres){const ul=document.createElement('ol');ul.className='leyenda-comic';let n=0;
+    for(const e in ELEMENTOS){n++;const [x,y]=ELEMENTOS[e];el('circle',{cx:x,cy:y,r:16,fill:'#2471a3',stroke:'#fff','stroke-width':2},s);texto(s,x,y+6,String(n),{'font-size':19,'font-weight':'bold',fill:'#fff'});
+      const li=document.createElement('li');li.textContent=e;ul.appendChild(li);}
+    div.appendChild(s);div.appendChild(ul);return;}
   div.appendChild(s);
 }
 

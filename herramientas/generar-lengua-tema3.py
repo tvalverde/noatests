@@ -67,7 +67,7 @@ def preg(n,q):
 def lugar(frase,parte):return fila('<span class="frase">«'+e(frase)+'»</span> '+g(parte,PARTES_LUGAR),'data-lugar="%s"'%e(frase))
 def escena(cosas,filas=3,cols=4):
     return '  <div class="escena" data-filas="%d" data-cols="%d" data-cosas="%s"></div>'%(filas,cols,';'.join('%d,%d,%s'%(f,c,n) for n,(f,c) in cosas.items()))
-def art(n):return {'pájaro':'el','casa':'la','conejo':'el','árbol':'el','roca':'la','flor':'la','nube':'la','seta':'la','zorro':'el','sol':'el','barca':'la','pez':'el','tortuga':'la','banco':'el','perro':'el','mariposa':'la'}[n]
+def art(n):return {'pájaro':'el','casa':'la','conejo':'el','árbol':'el','roca':'la','flor':'la','nube':'la','seta':'la','zorro':'el','sol':'el','barca':'la','pez':'el','tortuga':'la','silla':'el','perro':'el','mariposa':'la'}[n]
 def pos(cosas,a,bb):
     de='del' if art(bb)=='el' else 'de la'
     return fila(e((art(a)+' '+a).capitalize())+' está '+g(posicion(cosas,a,bb),POS)+' '+de+' '+e(bb)+'.','data-posicion="%s|%s"'%(a,bb))
@@ -76,8 +76,10 @@ def expresion(x):return fila(b(x)+' '+g(tiempo_expr(x),T),'data-expresion="%s"'%
 def frase_tiempo(antes,despues,inf,pron,expr):
     t=tiempo_expr(expr);ops=[forma(inf,pron,x) for x in T];r=forma(inf,pron,t)
     return fila(e(antes)+' '+g(r,ops)+' '+e(despues),'data-frase-tiempo="%s|%s"'%(inf,expr))
+CUANDO={'pasado':'Ayer','futuro':'Mañana','presente':'Ahora'}
 def conjuga(pron,inf,tiempo_,resto):
-    return fila('('+e(pron)+') '+b(inf)+' '+e(resto)+' → en '+e(tiempo_)+': '+i(forma(inf,pron,tiempo_)),'data-conjuga-t="%s|%s|%s"'%(inf,pron,tiempo_))
+    # la palabra de tiempo (ayer / mañana) deja claro qué forma va, como en «En resumen» (p. 77): Ayer caminé. Mañana caminaré.
+    return fila(e(CUANDO[tiempo_])+', '+e(pron)+' '+i(forma(inf,pron,tiempo_))+' '+e(resto)+'. ('+b(inf)+', en '+e(tiempo_)+')','data-conjuga-t="%s|%s|%s"'%(inf,pron,tiempo_))
 def intruso(trio):
     ts=[tiempo_de(f,inf) for f,inf in trio];r=[f for (f,inf),t in zip(trio,ts) if ts.count(t)==1];assert len(r)==1,trio
     return fila(g(r[0],[f for f,_ in trio]),'data-intruso="%s"'%';'.join('%s|%s'%x for x in trio))
@@ -86,8 +88,8 @@ ANT={'frío':'calor','cerca':'lejos','feliz':'triste','rápido':'despacio','fác
 def par(a,bb):
     r='sinónimos' if SIN.get(a)==bb or SIN.get(bb)==a else 'antónimos' if ANT.get(a)==bb or ANT.get(bb)==a else None
     assert r,(a,bb);return fila(b(a)+' y '+b(bb)+' son '+g(r,SA),'data-par="%s|%s"'%(a,bb))
-def sin(p,ops,texto):return fila(texto+' '+g(SIN[p],ops),'data-sin="%s"'%p)
-def ant(p,ops,texto):return fila(texto+' '+g(ANT[p],ops),'data-ant="%s"'%p)
+def sin(p,ops,texto,despues=''):return fila(texto+' '+g(SIN[p],ops)+despues,'data-sin="%s"'%p)
+def ant(p,ops,texto,despues=''):return fila(texto+' '+g(ANT[p],ops)+despues,'data-ant="%s"'%p)
 def sin_i(p,texto):return fila(texto+' '+i(SIN[p]),'data-sin="%s"'%p)
 def ant_i(p,texto):return fila(texto+' '+i(ANT[p]),'data-ant="%s"'%p)
 def huecoorto(sonido,antes,despues):
@@ -141,8 +143,7 @@ REPASA='''
 <li><b>Bocadillo de pensamiento</b>: indica lo que piensan los personajes.</li>
 <li><b>Bocadillo de diálogo</b>: indica lo que dicen los personajes.</li>
 </ul>
-  <div class="comic" data-letras="A=viñeta;B=cuadro de texto;C=bocadillo de diálogo;D=bocadillo de pensamiento"></div>
-<p>A: viñeta · B: cuadro de texto · C: bocadillo de diálogo · D: bocadillo de pensamiento</p>
+  <div class="comic" data-nombres="1"></div>
 '''
 def repasa(abierto):
     c='<div class="repasa-cuerpo">\n'+REPASA.strip()+'\n</div>'
@@ -199,7 +200,7 @@ E[1]=[
 ('comic','Los elementos del cómic. ¿Qué es cada letra?',comic_letras({'A':'cuadro de texto','B':'bocadillo de diálogo','C':'bocadillo de pensamiento','D':'viñeta'}),
  'Viñeta: cada recuadro del cómic. Cuadro de texto: cuenta la situación o lo que dice el narrador. Bocadillo de diálogo: lo que dicen los personajes (con un pico). Bocadillo de pensamiento: lo que piensan (con forma de nube y circulitos).'),
 ]
-c2={'nube':(0,0),'sol':(0,2),'árbol':(1,0),'banco':(1,1),'perro':(1,2),'roca':(2,0),'mariposa':(0,1)}
+c2={'nube':(0,0),'sol':(0,2),'árbol':(1,0),'silla':(1,1),'perro':(1,2),'roca':(2,0),'mariposa':(0,1)}
 E[2]=[
 ('lugar','Paula describe la biblioteca de su barrio. ¿A qué pregunta responde cada frase?',[
   lugar('Es un lugar luminoso y muy silencioso.','Cómo es'),
@@ -209,33 +210,33 @@ E[2]=[
   lugar('Es mi lugar favorito porque me encanta leer.','Por qué te gusta')],
  EXP_LUGAR+' ¡Ojo! «Es mi lugar favorito porque…» explica por qué te gusta.'),
 ('lugar','Mira el dibujo. ¿Dónde está cada cosa?',[escena(c2),
-  pos(c2,'nube','árbol'),pos(c2,'perro','banco'),pos(c2,'árbol','banco'),pos(c2,'roca','árbol'),pos(c2,'mariposa','banco')],
+  pos(c2,'nube','árbol'),pos(c2,'perro','silla'),pos(c2,'árbol','silla'),pos(c2,'roca','árbol'),pos(c2,'mariposa','silla')],
  'Mira la fila y la columna: si está justo arriba, encima; justo abajo, debajo; en la misma fila, a la izquierda o a la derecha.'),
 ('tiempo-verbal','Clasifica los verbos: ¿pasado, presente o futuro?',[
-  tiempo('comeré','comer'),tiempo('bebí','beber'),tiempo('vives','vivir'),tiempo('cantaron','cantar'),tiempo('subirás','subir'),tiempo('limpio','limpiar')],
- 'Futuro: comeré, subirás (acaban en -ré, -rás…). Pasado: bebí, cantaron (ya ocurrió). Presente: vives, limpio (ocurre ahora).'),
+  tiempo('comeré','comer'),tiempo('bebí','beber'),tiempo('vives','vivir'),tiempo('cantaron','cantar'),tiempo('subirás','subir'),tiempo('limpias','limpiar')],
+ 'Futuro: comeré, subirás (acaban en -ré, -rás…). Pasado: bebí, cantaron (ya ocurrió). Presente: vives, limpias (ocurre ahora).'),
 ('tiempo-verbal','Elige el verbo que va con la expresión temporal.',[
   frase_tiempo('Hace una hora, mi hermano','un bocadillo.','comer','él','hace una hora'),
   frase_tiempo('Ahora, Lucía','un cuento.','escribir','ella','ahora'),
   frase_tiempo('Dentro de una semana, yo','a mi abuela.','visitar','yo','dentro de una semana'),
   frase_tiempo('El verano pasado, tú','en la piscina.','nadar','tú','el verano pasado')],
  'La expresión temporal te dice el tiempo: hace una hora y el verano pasado → pasado (comió, nadaste); ahora → presente (escribe); dentro de una semana → futuro (visitaré).'),
-('tiempo-verbal','Escribe estas oraciones en pasado y en futuro.',[
+('tiempo-verbal','Escribe el verbo en pasado o en futuro, como se pide.',[
   conjuga('yo','preparar','pasado','la mochila'),conjuga('yo','preparar','futuro','la mochila'),
   conjuga('ella','llevar','pasado','un mapa'),conjuga('ella','llevar','futuro','un mapa')],
- 'Yo preparo → ayer preparé → mañana prepararé. Ella lleva → ayer llevó → mañana llevará.'),
+ 'Yo preparo → ayer preparé → mañana prepararé. Ella lleva → ayer llevó → mañana llevará. Escribe solo el verbo.'),
 ('tiempo-verbal','Encuentra el intruso: el verbo que está en un tiempo distinto.',[
   intruso([('camino','caminar'),('salto','saltar'),('bebí','beber')]),
-  intruso([('comeré','comer'),('viviré','vivir'),('canto','cantar')]),
+  intruso([('comeré','comer'),('viviré','vivir'),('cantas','cantar')]),
   intruso([('subió','subir'),('abrió','abrir'),('escribiré','escribir')])],
- 'Camino y salto están en presente; bebí, en pasado. Comeré y viviré, en futuro; canto, en presente. Subió y abrió, en pasado; escribiré, en futuro.'),
+ 'Camino y salto están en presente; bebí, en pasado. Comeré y viviré, en futuro; cantas, en presente. Subió y abrió, en pasado; escribiré, en futuro.'),
 ('sinonimos','¿Sinónimos o antónimos?',[par('rápido','veloz'),par('rápido','despacio'),par('fácil','sencillo'),par('luminoso','oscuro'),par('alegre','contento')],
  'Rápido y veloz, fácil y sencillo, alegre y contento: significan lo mismo (sinónimos). Rápido y despacio, luminoso y oscuro: lo contrario (antónimos).'),
 ('sinonimos','Sustituye la palabra destacada.',[
-  sin('altas',['elevadas','bajas','verdes'],'Un sinónimo: «Cimas '+b('altas')+'» → «Cimas'),
-  sin('cristalinas',['transparentes','sucias','frías'],'Un sinónimo: «Aguas '+b('cristalinas')+'» → «Aguas'),
-  ant('abundantes',['escasas','muchas','verdes'],'Un antónimo: «Plantas '+b('abundantes')+'» → «Plantas'),
-  ant('precioso',['horrible','bonito','grande'],'Un antónimo: «Un paisaje '+b('precioso')+'» → «Un paisaje')],
+  sin('altas',['elevadas','bajas','verdes'],'Un sinónimo: «Cimas '+b('altas')+'» → «Cimas','»'),
+  sin('cristalinas',['transparentes','sucias','frías'],'Un sinónimo: «Aguas '+b('cristalinas')+'» → «Aguas','»'),
+  ant('abundantes',['escasas','muchas','verdes'],'Un antónimo: «Plantas '+b('abundantes')+'» → «Plantas','»'),
+  ant('precioso',['horrible','bonito','grande'],'Un antónimo: «Un paisaje '+b('precioso')+'» → «Un paisaje','»')],
  'Altas y elevadas, cristalinas y transparentes son sinónimos. Abundantes y escasas, precioso y horrible son antónimos.'),
 ('ortografia','¿Sonido k o sonido z?',[sonido('cuna'),sonido('cinta'),sonido('barquito'),sonido('zapato'),sonido('cesto'),sonido('cometa')],
  'ca, co, cu, que, qui suenan k (cuna, barquito, cometa). za, zo, zu, ce, ci suenan z (cinta, zapato, cesto).'),
@@ -246,7 +247,7 @@ E[2]=[
   fila('El bocadillo de pensamiento indica lo que '+g('piensan',['dicen','piensan'])+' los personajes.','data-bocadillo="pensamiento"')],
  'El cómic cuenta historias con dibujos y texto. Cada recuadro es una viñeta. En el bocadillo de diálogo va lo que dicen; en el de pensamiento, lo que piensan.'),
 ]
-c3={'seta':(2,1),'banco':(1,1),'perro':(1,2),'zorro':(1,0),'nube':(0,1),'sol':(0,3),'flor':(2,3)}
+c3={'seta':(2,1),'silla':(1,1),'perro':(1,2),'zorro':(1,0),'nube':(0,1),'sol':(0,3),'flor':(2,3)}
 E[3]=[
 ('lugar','Nico describe el huerto de su abuelo. ¿A qué pregunta responde cada frase?',[
   lugar('Se encuentra detrás de su casa, cerca del río.','Dónde está'),
@@ -261,8 +262,8 @@ E[3]=[
   fila('Una playa donde no hay nadie es una playa '+g('solitaria',['solitaria','transitada','colorida']))],
  'Estas palabras ayudan a describir cómo es un lugar: florido (con flores), transitado (pasa mucha gente), oscuro (sin luz), solitario (sin nadie). Fíjate: transitado y solitario son antónimos, igual que oscuro y luminoso.'),
 ('lugar','Mira el dibujo. ¿Dónde está cada cosa?',[escena(c3),
-  pos(c3,'nube','banco'),pos(c3,'seta','banco'),pos(c3,'zorro','banco'),pos(c3,'perro','banco')],
- 'La nube está justo arriba del banco (encima) y la seta, justo abajo (debajo). El zorro está en la misma fila, a la izquierda, y el perro, a la derecha.'),
+  pos(c3,'nube','silla'),pos(c3,'seta','silla'),pos(c3,'zorro','silla'),pos(c3,'perro','silla')],
+ 'La nube está justo arriba de la silla (encima) y la seta, justo abajo (debajo). El zorro está en la misma fila, a la izquierda, y el perro, a la derecha.'),
 ('tiempo-verbal','¿Pasado, presente o futuro?',[
   expresion('la semana pasada'),expresion('mañana'),expresion('ahora'),expresion('el verano pasado'),expresion('más tarde'),expresion('en unos años')],
  'Pasado: la semana pasada, el verano pasado. Presente: ahora. Futuro: mañana, más tarde, en unos años.'),
@@ -290,13 +291,13 @@ E[3]=[
 ('ortografia','Palabras con errores frecuentes. Ordena las sílabas y escribe la palabra.',[
   silabas(['ci','bi','ta','cle'],'bicicleta'),silabas(['sión','ex','cur'],'excursión'),silabas(['va','cue'],'cueva')],
  'Bi-ci-cle-ta (ci con c, sonido z), ex-cur-sión (cur con c, sonido k) y cue-va. Fíjate bien en cómo se escriben.'),
-('comic','¿En qué parte del cómic va cada viñeta?',[
+('comic','¿En qué parte de la historia del cómic va cada frase?',[
   comic_parte('Un día, Martina y su gato están en el jardín.','Inicio'),
   comic_parte('De repente, el gato se sube a un árbol muy alto.','Nudo'),
   comic_parte('Al final, los bomberos bajan al gato y todos lo celebran.','Desenlace')],
  'Inicio: dónde ocurre y a quién. Nudo: qué sucede (el problema). Desenlace: cómo acaba la historia.'),
 ]
-c4={'sol':(0,0),'mariposa':(0,2),'casa':(1,0),'flor':(1,2),'perro':(2,0),'conejo':(1,1),'seta':(2,2)}
+c4={'sol':(0,0),'mariposa':(0,2),'casa':(1,0),'flor':(1,2),'perro':(2,1),'conejo':(1,1),'seta':(2,2)}
 E[4]=[
 ('lugar','Escribe la palabra que falta.',[
   fila('Cuando describes un lugar, explicas cómo es y qué '+i('hay')+' en él.'),
@@ -309,8 +310,8 @@ E[4]=[
   lugar('Me emociona porque allí aprendí a montar en bici.','Por qué te gusta'),
   lugar('Es redonda y muy acogedora.','Cómo es')],EXP_LUGAR),
 ('lugar','Mira el dibujo. ¿Dónde está cada cosa?',[escena(c4),
-  pos(c4,'conejo','casa'),pos(c4,'sol','casa'),pos(c4,'perro','casa'),pos(c4,'mariposa','flor'),pos(c4,'seta','flor')],
- 'El conejo está al lado de la casa, en la misma fila, a su derecha. El sol, justo arriba (encima). El perro, justo abajo (debajo). La mariposa está encima de la flor y la seta, debajo.'),
+  pos(c4,'conejo','casa'),pos(c4,'sol','casa'),pos(c4,'perro','seta'),pos(c4,'mariposa','flor'),pos(c4,'seta','flor')],
+ 'El conejo está al lado de la casa, en la misma fila, a su derecha. El sol, justo arriba (encima). El perro está a la izquierda de la seta. La mariposa está encima de la flor y la seta, debajo.'),
 ('tiempo-verbal','Escribe la palabra que falta y clasifica los verbos.',[
   fila('Los verbos indican el '+i('tiempo')+' en el que ocurre una acción.'),
   tiempo('corrí','correr'),tiempo('escribirás','escribir'),tiempo('vive','vivir'),tiempo('ayudaron','ayudar')],
@@ -325,8 +326,8 @@ E[4]=[
  'Miro y tapo: presente; abrí: pasado. Ganaré y cantaré: futuro; limpié: pasado. Corres y saltas: presente; subirás: futuro.'),
 ('sinonimos','¿Sinónimos o antónimos?',[par('pelo','cabello'),par('cerca','lejos'),par('ganador','campeón'),par('fácil','difícil'),par('húmedo','seco')],
  'Pelo/cabello y ganador/campeón significan lo mismo: sinónimos. Cerca/lejos, fácil/difícil y húmedo/seco significan lo contrario: antónimos.'),
-('sinonimos','Escribe la palabra.',[
-  ant_i('frío','El antónimo de '+b('frío')+':'),ant_i('feliz','El antónimo de '+b('feliz')+':'),sin_i('pelo','Un sinónimo de '+b('pelo')+':')],
+('sinonimos','Elige o escribe la palabra.',[
+  ant('frío',['calor','nieve','hielo'],'El antónimo de '+b('frío')+':'),ant('feliz',['triste','contento','alegre'],'El antónimo de '+b('feliz')+':'),sin_i('pelo','Un sinónimo de '+b('pelo')+':')],
  'Frío/calor y feliz/triste son antónimos. Pelo/cabello son sinónimos.'),
 ('ortografia','¿c, qu o z? Completa cada palabra.',[
   huecoorto('k','','eso'),huecoorto('k','ra','eta'),huecoorto('z','','apato'),huecoorto('z','ma','eta'),huecoorto('k','','uchara')],

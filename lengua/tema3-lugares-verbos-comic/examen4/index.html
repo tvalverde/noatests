@@ -35,13 +35,13 @@
 </div>
 <div class="pregunta" data-tipo="lugar">
   <h2><span class="num">3</span>Mira el dibujo. ¿Dónde está cada cosa?</h2>
-  <div class="escena" data-filas="3" data-cols="4" data-cosas="0,0,sol;0,2,mariposa;1,0,casa;1,2,flor;2,0,perro;1,1,conejo;2,2,seta"></div>
+  <div class="escena" data-filas="3" data-cols="4" data-cosas="0,0,sol;0,2,mariposa;1,0,casa;1,2,flor;2,1,perro;1,1,conejo;2,2,seta"></div>
   <div class="fila" data-posicion="conejo|casa">El conejo está <span class="grupo" data-r="a la derecha"><span class="opcion">encima</span><span class="opcion">debajo</span><span class="opcion">a la izquierda</span><span class="opcion">a la derecha</span></span> de la casa.</div>
   <div class="fila" data-posicion="sol|casa">El sol está <span class="grupo" data-r="encima"><span class="opcion">encima</span><span class="opcion">debajo</span><span class="opcion">a la izquierda</span><span class="opcion">a la derecha</span></span> de la casa.</div>
-  <div class="fila" data-posicion="perro|casa">El perro está <span class="grupo" data-r="debajo"><span class="opcion">encima</span><span class="opcion">debajo</span><span class="opcion">a la izquierda</span><span class="opcion">a la derecha</span></span> de la casa.</div>
+  <div class="fila" data-posicion="perro|seta">El perro está <span class="grupo" data-r="a la izquierda"><span class="opcion">encima</span><span class="opcion">debajo</span><span class="opcion">a la izquierda</span><span class="opcion">a la derecha</span></span> de la seta.</div>
   <div class="fila" data-posicion="mariposa|flor">La mariposa está <span class="grupo" data-r="encima"><span class="opcion">encima</span><span class="opcion">debajo</span><span class="opcion">a la izquierda</span><span class="opcion">a la derecha</span></span> de la flor.</div>
   <div class="fila" data-posicion="seta|flor">La seta está <span class="grupo" data-r="debajo"><span class="opcion">encima</span><span class="opcion">debajo</span><span class="opcion">a la izquierda</span><span class="opcion">a la derecha</span></span> de la flor.</div>
-  <p class="explica">💡 El conejo está al lado de la casa, en la misma fila, a su derecha. El sol, justo arriba (encima). El perro, justo abajo (debajo). La mariposa está encima de la flor y la seta, debajo.</p>
+  <p class="explica">💡 El conejo está al lado de la casa, en la misma fila, a su derecha. El sol, justo arriba (encima). El perro está a la izquierda de la seta. La mariposa está encima de la flor y la seta, debajo.</p>
 </div>
 <div class="pregunta" data-tipo="tiempo-verbal">
   <h2><span class="num">4</span>Escribe la palabra que falta y clasifica los verbos.</h2>
@@ -54,10 +54,10 @@
 </div>
 <div class="pregunta" data-tipo="tiempo-verbal">
   <h2><span class="num">5</span>Escribe el verbo en el tiempo que se pide.</h2>
-  <div class="fila" data-conjuga-t="pasear|tú|futuro">(tú) <b>pasear</b> por el parque → en futuro: <input type="text" data-r="pasearás"></div>
-  <div class="fila" data-conjuga-t="aprender|él|pasado">(él) <b>aprender</b> a nadar → en pasado: <input type="text" data-r="aprendió"></div>
-  <div class="fila" data-conjuga-t="subir|nosotros|futuro">(nosotros) <b>subir</b> al monte → en futuro: <input type="text" data-r="subiremos"></div>
-  <div class="fila" data-conjuga-t="escribir|yo|pasado">(yo) <b>escribir</b> una carta → en pasado: <input type="text" data-r="escribí"></div>
+  <div class="fila" data-conjuga-t="pasear|tú|futuro">Mañana, tú <input type="text" data-r="pasearás"> por el parque. (<b>pasear</b>, en futuro)</div>
+  <div class="fila" data-conjuga-t="aprender|él|pasado">Ayer, él <input type="text" data-r="aprendió"> a nadar. (<b>aprender</b>, en pasado)</div>
+  <div class="fila" data-conjuga-t="subir|nosotros|futuro">Mañana, nosotros <input type="text" data-r="subiremos"> al monte. (<b>subir</b>, en futuro)</div>
+  <div class="fila" data-conjuga-t="escribir|yo|pasado">Ayer, yo <input type="text" data-r="escribí"> una carta. (<b>escribir</b>, en pasado)</div>
   <p class="explica">💡 Futuro: pasearás, subiremos. Pasado: aprendió, escribí.</p>
 </div>
 <div class="pregunta" data-tipo="tiempo-verbal">
@@ -77,9 +77,9 @@
   <p class="explica">💡 Pelo/cabello y ganador/campeón significan lo mismo: sinónimos. Cerca/lejos, fácil/difícil y húmedo/seco significan lo contrario: antónimos.</p>
 </div>
 <div class="pregunta" data-tipo="sinonimos">
-  <h2><span class="num">8</span>Escribe la palabra.</h2>
-  <div class="fila" data-ant="frío">El antónimo de <b>frío</b>: <input type="text" data-r="calor"></div>
-  <div class="fila" data-ant="feliz">El antónimo de <b>feliz</b>: <input type="text" data-r="triste"></div>
+  <h2><span class="num">8</span>Elige o escribe la palabra.</h2>
+  <div class="fila" data-ant="frío">El antónimo de <b>frío</b>: <span class="grupo" data-r="calor"><span class="opcion">nieve</span><span class="opcion">hielo</span><span class="opcion">calor</span></span></div>
+  <div class="fila" data-ant="feliz">El antónimo de <b>feliz</b>: <span class="grupo" data-r="triste"><span class="opcion">triste</span><span class="opcion">contento</span><span class="opcion">alegre</span></span></div>
   <div class="fila" data-sin="pelo">Un sinónimo de <b>pelo</b>: <input type="text" data-r="cabello"></div>
   <p class="explica">💡 Frío/calor y feliz/triste son antónimos. Pelo/cabello son sinónimos.</p>
 </div>

@@ -139,3 +139,5 @@ body.entregado .explica{display:block}
 .escena-nombre{font-size:.8rem;font-weight:700;color:#333;background:rgba(255,255,255,.8);border-radius:6px;padding:0 4px}
 .fila .frase{display:block;margin-bottom:4px}
 .fila[data-lugar] .opcion{padding:6px 11px;min-height:40px;font-size:.95rem;margin:3px 4px 3px 0}
+.leyenda-comic{margin:4px 0 0;padding-left:26px;font-weight:700}
+.leyenda-comic li::marker{color:#2471a3}
