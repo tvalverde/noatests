@@ -99,7 +99,8 @@
             {"id": "examen1", "nombre": "Ejercicio 1 · Aprende", "descripcion": "El parque de Leo, encima o debajo, pasado, presente y futuro, expresiones temporales, las doctoras Sigolacorriente y Llevolacontraria, c o qu, z o c y los elementos del cómic (con recuadro para repasar)"},
             {"id": "examen2", "nombre": "Ejercicio 2 · Practica", "descripcion": "La biblioteca de Paula, clasificar verbos, escribir en pasado y en futuro, el intruso, sinónimos y antónimos, sonido k o z y completar sobre el cómic"},
             {"id": "examen3", "nombre": "Ejercicio 3 · Practica", "descripcion": "El huerto del abuelo, palabras para describir, expresiones temporales, conjugar, antónimos y sinónimos, palabras con errores frecuentes y las partes del cómic"},
-            {"id": "examen4", "nombre": "Ejercicio 4 · ¿Lo sabes?", "descripcion": "Sin ayuda: la plaza de Sara, posiciones, el verbo y su tiempo, el intruso, sinónimos y antónimos, c, qu y z, y el cómic"}
+            {"id": "examen4", "nombre": "Ejercicio 4 · ¿Lo sabes?", "descripcion": "Sin ayuda: la plaza de Sara, posiciones, el verbo y su tiempo, el intruso, sinónimos y antónimos, c, qu y z, y el cómic"},
+            {"id": "examen5", "nombre": "Ejercicio 5 · Describir y el cómic", "descripcion": "Solo el texto descriptivo y el cómic: partes de la descripción, elegir la frase, posiciones, palabras para describir, elementos del cómic, dónde va cada texto y las partes de la historia"}
           ]
         }
       ]

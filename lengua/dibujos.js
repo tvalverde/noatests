@@ -30,7 +30,7 @@ function dibujarEscena(div){
 }
 
 // ---------- Tira de cómic con sus elementos ----------
-const ELEMENTOS={'viñeta':[30,244],'cuadro de texto':[160,36],'bocadillo de diálogo':[150,140],'bocadillo de pensamiento':[388,96]};
+const ELEMENTOS={'viñeta':[262,168],'cuadro de texto':[160,36],'bocadillo de diálogo':[150,140],'bocadillo de pensamiento':[388,96]};
 function dibujarComic(div){
   const W=460,H=280;const s=el('svg',{viewBox:`0 0 ${W} ${H}`,width:'100%',style:`max-width:${W}px;display:block;margin:8px auto`});
   el('rect',{x:0,y:0,width:W,height:H,rx:10,fill:'#fff'},s);

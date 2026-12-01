@@ -16,7 +16,7 @@ T=['pasado','presente','futuro']
 SA=['sinónimos','antónimos']
 ELEM=['viñeta','cuadro de texto','bocadillo de diálogo','bocadillo de pensamiento']
 PARTES_COMIC=['Inicio','Nudo','Desenlace']
-FIJAS=[PARTES_LUGAR,POS,T,SA,ELEM,PARTES_COMIC,['c','qu'],['z','c'],['sonido k','sonido z']]
+FIJAS=[PARTES_LUGAR,POS,T,SA,ELEM,PARTES_COMIC,['cuadro de texto','bocadillo de diálogo','bocadillo de pensamiento'],['c','qu'],['z','c'],['sonido k','sonido z']]
 
 # ---------- reglas (del libro) ----------
 PRON=['yo','tú','él','ella','nosotros','vosotros','ellos','ellas']
@@ -104,6 +104,11 @@ def silabas(desorden,palabra):
     return fila(' · '.join('<span class="anagrama">%s</span>'%e(s) for s in desorden)+' → '+i(palabra),'data-silabas="%s"'%'|'.join(desorden))
 def comic_letras(d,opciones=ELEM):
     return ['  <div class="comic" data-letras="%s"></div>'%';'.join('%s=%s'%x for x in d.items())]+[fila(b(L)+' es '+g(v,opciones)) for L,v in d.items()]
+def lugar_inversa(parte,frases,r):
+    # al revés: dada la pregunta de la plantilla, elegir la frase que la responde
+    return fila(b(parte)+'? '+g(r,frases),'data-lugar-inversa="%s"'%e(parte))
+def va_en(texto,r):return fila(e(texto)+' → '+g(r,['cuadro de texto','bocadillo de diálogo','bocadillo de pensamiento']),'data-va="%s"'%e(texto))
+def parte_pregunta(pregunta,r):return fila(e(pregunta)+' '+g(r,PARTES_COMIC),'data-pregunta-parte="%s"'%e(pregunta))
 def comic_parte(frase,parte):return fila('«'+e(frase)+'» '+g(parte,PARTES_COMIC),'data-comic-parte="%s"'%e(frase))
 
 REPASA='''
@@ -145,8 +150,10 @@ REPASA='''
 </ul>
   <div class="comic" data-nombres="1"></div>
 '''
-def repasa(abierto):
-    c='<div class="repasa-cuerpo">\n'+REPASA.strip()+'\n</div>'
+# solo «Describir un lugar» y «El cómic» (para el ejercicio 5)
+REPASA_LUGAR_COMIC=REPASA[:REPASA.index('<h3>Los verbos')]+REPASA[REPASA.index('<h3>El cómic'):]
+def repasa(abierto,texto=REPASA):
+    c='<div class="repasa-cuerpo">\n'+texto.strip()+'\n</div>'
     if abierto:return '<section class="repasa">\n<h2>📚 Antes de empezar, repasa</h2>\n'+c+'\n</section>\n'
     return '<details class="repasa">\n<summary>📚 ¿No te acuerdas? Toca aquí para repasar</summary>\n'+c+'\n</details>\n'
 
@@ -337,10 +344,62 @@ E[4]=[
  'Elementos del cómic: viñeta, cuadro de texto, bocadillo de diálogo y bocadillo de pensamiento. Su estructura: inicio, nudo y desenlace.'),
 ]
 
-NOMBRES={1:'Ejercicio 1 · Aprende',2:'Ejercicio 2 · Practica',3:'Ejercicio 3 · Practica',4:'Ejercicio 4 · ¿Lo sabes?'}
+c5={'nube':(0,1),'árbol':(1,1),'zorro':(1,0),'tortuga':(1,2),'flor':(2,1),'sol':(0,3),'seta':(2,3)}
+E[5]=[
+('lugar','Lía describe la cabaña de su árbol. ¿A qué pregunta responde cada frase?',[
+  lugar('La cabaña se encuentra en lo alto del árbol del jardín.','Dónde está'),
+  lugar('Es pequeña, de madera y muy acogedora.','Cómo es'),
+  lugar('Tiene una ventana redonda, cojines y una cesta con cuentos.','Qué hay o qué tiene'),
+  lugar('Me encanta porque desde allí veo todo el pueblo.','Por qué te gusta'),
+  lugar('Está bien conservada: la limpiamos cada sábado.','Cómo está conservado')],EXP_LUGAR),
+('lugar','Hugo describe el acuario de su ciudad. Elige la frase que responde a cada pregunta.',[
+  lugar_inversa('¿Dónde está',['Se encuentra junto al puerto.','Es enorme y muy luminoso.','Me fascina porque hay tiburones.'],'Se encuentra junto al puerto.'),
+  lugar_inversa('¿Qué hay o qué tiene',['Está muy bien conservado.','En este lugar se pueden ver peces de colores y tortugas.','Es mi lugar favorito porque aprendo mucho.'],'En este lugar se pueden ver peces de colores y tortugas.'),
+  lugar_inversa('¿Cómo está conservado',['Se encuentra en el centro.','Está muy bien conservado.','Es moderno y tranquilo.'],'Está muy bien conservado.')],
+ '¿Dónde está? → «Se encuentra…». ¿Qué hay o qué tiene? → «se pueden ver…». ¿Cómo está conservado? → «Está bien o mal conservado».'),
+('lugar','Completa.',[
+  fila('Para describir un lugar hay que explicar cómo está '+g('situado',['situado','pintado','dormido'])+' lo que hay en él.'),
+  fila('Cuando describes un lugar, explicas cómo es y qué hay en él. Además, puedes añadir '+g('razones',['razones','dibujos','números'])+' por las que ese lugar te gusta o te disgusta.')],
+ 'Describir un lugar es explicar cómo es, qué hay en él y cómo está situado lo que hay en él. También puedes decir por qué te gusta o te disgusta.'),
+('lugar','Mira el dibujo. ¿Dónde está cada cosa?',[escena(c5),
+  pos(c5,'nube','árbol'),pos(c5,'flor','árbol'),pos(c5,'zorro','árbol'),pos(c5,'tortuga','árbol')],
+ 'Para explicar dónde están las cosas usamos encima, debajo, a la izquierda, a la derecha… La nube está encima del árbol, la flor debajo, el zorro a su izquierda y la tortuga a su derecha.'),
+('lugar','Elige la palabra que describe mejor cada lugar.',[
+  fila('Una habitación con mucha luz es '+g('luminosa',['luminosa','oscura','sombría'])),
+  fila('Un monte lleno de rocas es un monte '+g('rocoso',['rocoso','florido','fértil'])),
+  fila('Un bosque donde llueve mucho es un bosque '+g('lluvioso',['lluvioso','seco','desértico'])),
+  fila('Una casa donde te sientes a gusto es una casa '+g('acogedora',['acogedora','solitaria','oscura']))],
+ 'Estas palabras sirven para describir cómo es un lugar: luminoso (con luz), rocoso (con rocas), lluvioso (llueve mucho), acogedor (te sientes a gusto).'),
+('lugar','Mateo describe el mercado de su barrio. ¿A qué pregunta responde cada frase?',[
+  lugar('Hay puestos de fruta, de pescado y de flores.','Qué hay o qué tiene'),
+  lugar('Me emociona porque huele a pan recién hecho.','Por qué te gusta'),
+  lugar('Necesita más cuidados: el tejado está roto.','Cómo está conservado'),
+  lugar('Es grande, ruidoso y muy colorido.','Cómo es'),
+  lugar('Se encuentra en la calle de la estación.','Dónde está')],EXP_LUGAR),
+('comic','Los elementos del cómic. ¿Qué es cada letra?',comic_letras({'A':'bocadillo de diálogo','B':'bocadillo de pensamiento','C':'viñeta','D':'cuadro de texto'}),
+ 'Viñeta: cada recuadro. Cuadro de texto: la situación o lo que cuenta el narrador. Bocadillo de diálogo (con pico): lo que dicen. Bocadillo de pensamiento (nube con circulitos): lo que piensan.'),
+('comic','¿Dónde va cada texto en un cómic?',[
+  va_en('El gato grita: «¡Socorro, bajadme de aquí!»','bocadillo de diálogo'),
+  va_en('La niña piensa: «¿Cómo lo bajo yo?»','bocadillo de pensamiento'),
+  va_en('El narrador cuenta: «Aquella tarde, en el parque…»','cuadro de texto'),
+  va_en('El bombero dice: «¡Ya voy!»','bocadillo de diálogo')],
+ 'Lo que dicen los personajes va en el bocadillo de diálogo. Lo que piensan, en el bocadillo de pensamiento. La situación o lo que cuenta el narrador, en el cuadro de texto.'),
+('comic','Las partes de la historia de un cómic. ¿A qué parte corresponde cada pregunta?',[
+  parte_pregunta('¿Dónde ocurre? ¿A quién o a quiénes?','Inicio'),
+  parte_pregunta('¿Qué sucede?','Nudo'),
+  parte_pregunta('¿Cómo acaba la historia?','Desenlace'),
+  fila('En los cómics se combinan dibujos y '+g('texto',['texto','música','números'])+' para contar historias.')],
+ 'El cómic tiene una estructura parecida a la de los cuentos: inicio (dónde ocurre y a quién), nudo (qué sucede) y desenlace (cómo acaba).'),
+('comic','Estas frases de un cómic están desordenadas. ¿Qué parte de la historia es cada una?',[
+  comic_parte('Al final, la gallina encuentra su huevo en la cesta de la granjera.','Desenlace'),
+  comic_parte('Había una vez, en una granja, una gallina muy despistada.','Inicio'),
+  comic_parte('De repente, la gallina descubre que su huevo ha desaparecido.','Nudo')],
+ 'Inicio: «Había una vez, en una granja…» (dónde y a quién). Nudo: «De repente…» (qué sucede). Desenlace: «Al final…» (cómo acaba).'),
+]
+NOMBRES={1:'Ejercicio 1 · Aprende',2:'Ejercicio 2 · Practica',3:'Ejercicio 3 · Practica',4:'Ejercicio 4 · ¿Lo sabes?',5:'Ejercicio 5 · Describir y el cómic'}
 def pagina(num,P):
-    rep=repasa(True) if num==1 else repasa(False) if num in (2,3) else ''
-    formato={1:'Lee el recuadro amarillo y luego contesta',2:'Si no te acuerdas, abre el recuadro amarillo',3:'Si no te acuerdas, abre el recuadro amarillo',4:'Ahora sin ayuda: ¡demuestra lo que sabes!'}[num]
+    rep=repasa(True) if num==1 else repasa(False) if num in (2,3) else repasa(False,REPASA_LUGAR_COMIC) if num==5 else ''
+    formato={1:'Lee el recuadro amarillo y luego contesta',2:'Si no te acuerdas, abre el recuadro amarillo',3:'Si no te acuerdas, abre el recuadro amarillo',4:'Ahora sin ayuda: ¡demuestra lo que sabes!',5:'Solo el texto descriptivo y el cómic. Si no te acuerdas, abre el recuadro amarillo'}[num]
     cuerpo=''.join(preg(k+1,q) for k,q in enumerate(P))
     t=NOMBRES[num]
     return f'''<!DOCTYPE html>

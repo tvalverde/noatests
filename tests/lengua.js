@@ -128,6 +128,10 @@ for(const f of examenes.sort()){
       if(ds.sonido){const m=norm(ds.sonido).match(/qu|c[ei]|c|z/);ok(m?(m[0]==='qu'||m[0]==='c'?'sonido k':'sonido z'):undefined,'sonido de '+ds.sonido);}
       if(ds.silabas){const sil=ds.silabas.split('|').map(norm);const pal=PALABRAS3.find(p=>sil.slice().sort().join()===sil.slice().sort().join()&&(function per(rest,acc){if(!rest.length)return acc===p;return rest.some((x,k)=>per(rest.filter((_,j)=>j!==k),acc+x));})(sil,''));
         ok(pal,'palabra de las sílabas '+ds.silabas);if(pal&&sil.join('')===pal)fallo(P+'las sílabas ya están en orden');}
+      if(ds.lugarInversa){const ops=[...fi.querySelectorAll('.opcion')].map(o=>o.textContent);const parte=norm(ds.lugarInversa).replace(/[¿?]/g,'');
+        const val=ops.filter(o=>{const x=LUGAR.find(([re])=>re.test(norm(o)));return x&&norm(x[1])===parte;});ok(val.length===1?val[0]:undefined,'frase para «'+ds.lugarInversa+'»');}
+      if(ds.va){const t=norm(ds.va);const quien=t.split(':')[0];ok(/\bnarrador\b/.test(quien)?'cuadro de texto':/\bpiensa\b/.test(quien)?'bocadillo de pensamiento':/\b(dice|grita|pregunta|contesta)\b/.test(quien)?'bocadillo de dialogo':undefined,'dónde va «'+ds.va.slice(0,25)+'»');}
+      if(ds.preguntaParte){const t=norm(ds.preguntaParte);ok(/donde ocurre|a quien/.test(t)?'Inicio':/que sucede/.test(t)?'Nudo':/como acaba/.test(t)?'Desenlace':undefined,'parte de «'+ds.preguntaParte+'»');}
       if(ds.comicParte){const t=norm(ds.comicParte);const x=COMIC3.find(([re])=>re.test(t));ok(x&&x[1],'parte del cómic');}
       if(ds.bocadillo)ok(BOC[ds.bocadillo],'bocadillo de '+ds.bocadillo);
       {const bb=[...fi.querySelectorAll('b')].find(x=>/^[A-Z]$/.test(x.textContent.trim()));if(bb&&q.querySelector('.comic')){const L=bb.textContent.trim();ok(mapa[L],'letra '+L+' del cómic');}}
