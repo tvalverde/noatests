@@ -18,6 +18,10 @@ Web estática (GitHub Pages) con ejercicios para Noa, 8 años, 3.º de Primaria 
 9. **Revisión independiente** con un subagente que comprueba que se pregunta lo que pide aprender el libro (según «En resumen», «Repasamos» y «Nuestro reto») y compara cada pregunta con las fotos de las páginas que indica el temario (que esté en el libro, una sola respuesta válida, vocabulario del libro, legible en móvil). Aplicar lo que encuentre.
 10. Si se tocó algún `.js`/`.css` común: `node herramientas/subir-version.js`. Commit y push a `main` (GitHub ejecuta los tests y publica).
 
+## Ejercicios ya publicados
+- No se cambian las preguntas ni los dibujos de ejercicios publicados (puede que ya estén respondidos). Las mejoras se aplican a los ejercicios nuevos, con una opción del dibujo si hace falta (p. ej. `data-senala` en `.paisaje`).
+- Letras en los dibujos: cada letra debe señalar sin dudas un solo elemento. Si queda cerca de otro, con raya y punto hasta su elemento.
+
 ## Código
 - Motor común: `comun/examen.js` y `comun/examen.css`. Listas: `listas.js` y `comun/listas.css`. Mis notas: `notas/`. Nube: `sync.js` (Supabase).
 - Dibujos: `matematicas/dibujos.js`, `sociales/dibujos.js` (la cabecera explica cada uno).

@@ -22,7 +22,8 @@
    <div class="rosa" data-letras="A=este;B=sur" data-estilo="brujula"></div>        lo que no lleva letra sale con su inicial (N, S, E, O)
    Unidad 2:
    <div class="paisaje" data-relieve="montaña|llanura" data-mar="|playa|acantilado" data-elementos="agua,vegetación,fauna,carretera,puente,edificios,túnel,cultivo" data-letras="A=puente"></div>
-        un paisaje con esos elementos (relieve siempre); con mar es de costa. data-nombres pone el nombre de cada elemento
+        un paisaje con esos elementos (relieve siempre); con mar es de costa. data-nombres pone el nombre de cada elemento.
+        data-senala="1": cada letra señala su elemento con una raya y un punto (usarlo SIEMPRE en ejercicios nuevos)
    <div class="costas" data-letras="A=costa alta;B=costa baja" data-nombres="1"></div>  costa alta y baja de lado (valores: costa alta, costa baja, acantilado, playa)
    <div class="formas-costa" data-letras="A=cabo;B=golfo" data-nombres="1"></div>      cabo, península, istmo, golfo, bahía, isla, archipiélago (vista desde arriba)
    <div class="relieve" data-parte="montaña|llanura" data-letras="A=cima"></div>       montaña, cima, falda o ladera, pie, sierra, cordillera, colina, valle | llanura, meseta, depresión
@@ -500,10 +501,14 @@ function dibujarPaisaje(div){
   // fauna
   if(hay('fauna')){const t=texto(s,232,282,'🦌',{'font-size':34});t.setAttribute('role','img');}
   // letras (o nombres)
-  // cada letra va en un sitio libre y, con una raya y un punto rojo, señala justo el elemento (así no se confunde con lo que tiene al lado)
-  const POS={relieve:montana?[205,62]:[mar?40:370,mar?128:140],agua:[160,138],'vegetación':[72,250],fauna:[292,262],edificios:mar?[226,140]:[336,140],
-    carretera:[262,223],puente:[166,190],'túnel':[38,108],cultivo:[60,170]};
-  const ANCLA={relieve:null,agua:[200,146],'vegetación':null,fauna:[246,266],edificios:mar?[268,152]:[306,166],carretera:null,puente:[166,212],'túnel':[76,114],cultivo:null};
+  // data-senala="1" (ejercicios nuevos): cada letra va en un sitio libre y, con una raya y un punto rojo, señala justo su elemento.
+  // Sin él, las letras quedan como estaban cuando se publicaron los primeros ejercicios (no se tocan los ya respondidos).
+  const senala=!!div.dataset.senala;
+  const POS=senala?{relieve:montana?[205,62]:[mar?40:370,mar?128:140],agua:[160,138],'vegetación':[72,250],fauna:[292,262],edificios:mar?[226,140]:[336,140],
+    carretera:[262,223],puente:[166,190],'túnel':[38,108],cultivo:[60,170]}
+   :{relieve:montana?[205,62]:[mar?40:370,mar?128:140],agua:[150,178],'vegetación':[66,250],fauna:[232,240],edificios:[232,142],
+    carretera:[28,223],puente:[166,192],'túnel':[38,108],cultivo:[60,170]};
+  const ANCLA=senala?{relieve:null,agua:[200,146],'vegetación':null,fauna:[246,266],edificios:mar?[268,152]:[306,166],carretera:null,puente:[166,212],'túnel':[76,114],cultivo:null}:{};
   const NOM={relieve:montana?'montañas':'llanura',agua:'río','vegetación':'árboles',fauna:'animal',edificios:'edificios',carretera:'carretera',puente:'puente','túnel':'túnel',cultivo:'cultivo'};
   for(const e in POS){if(e!=='relieve'&&!hay(e))continue;
     if(ANCLA[e]&&letraDe(div,e)){const [x1,y1]=POS[e],[x2,y2]=ANCLA[e];el('line',{x1,y1,x2,y2,stroke:'#e4452c','stroke-width':3},s);el('circle',{cx:x2,cy:y2,r:4.5,fill:'#e4452c',stroke:'#fff','stroke-width':1.5},s);}
