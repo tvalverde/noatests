@@ -23,7 +23,7 @@
    Unidad 2:
    <div class="paisaje" data-relieve="montaña|llanura" data-mar="|playa|acantilado" data-elementos="agua,vegetación,fauna,carretera,puente,edificios,túnel,cultivo" data-letras="A=puente"></div>
         un paisaje con esos elementos (relieve siempre); con mar es de costa. data-nombres pone el nombre de cada elemento.
-        data-senala="1": cada letra señala su elemento con una raya y un punto (usarlo SIEMPRE en ejercicios nuevos)
+        cada letra señala su elemento con una raya y un punto (data-senala="0" las deja como al principio, sin raya)
    <div class="costas" data-letras="A=costa alta;B=costa baja" data-nombres="1"></div>  costa alta y baja de lado (valores: costa alta, costa baja, acantilado, playa)
    <div class="formas-costa" data-letras="A=cabo;B=golfo" data-nombres="1"></div>      cabo, península, istmo, golfo, bahía, isla, archipiélago (vista desde arriba)
    <div class="relieve" data-parte="montaña|llanura" data-letras="A=cima"></div>       montaña, cima, falda o ladera, pie, sierra, cordillera, colina, valle | llanura, meseta, depresión
@@ -501,9 +501,8 @@ function dibujarPaisaje(div){
   // fauna
   if(hay('fauna')){const t=texto(s,232,282,'🦌',{'font-size':34});t.setAttribute('role','img');}
   // letras (o nombres)
-  // data-senala="1" (ejercicios nuevos): cada letra va en un sitio libre y, con una raya y un punto rojo, señala justo su elemento.
-  // Sin él, las letras quedan como estaban cuando se publicaron los primeros ejercicios (no se tocan los ya respondidos).
-  const senala=!!div.dataset.senala;
+  // cada letra va en un sitio libre y, con una raya y un punto rojo, señala justo su elemento (data-senala="0" vuelve a las letras antiguas, sin raya)
+  const senala=div.dataset.senala!=='0';
   const POS=senala?{relieve:montana?[205,62]:[mar?40:370,mar?128:140],agua:[160,138],'vegetación':[72,250],fauna:[292,262],edificios:mar?[226,140]:[336,140],
     carretera:[262,223],puente:[166,190],'túnel':[38,108],cultivo:[60,170]}
    :{relieve:montana?[205,62]:[mar?40:370,mar?128:140],agua:[150,178],'vegetación':[66,250],fauna:[232,240],edificios:[232,142],

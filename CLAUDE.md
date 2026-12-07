@@ -19,7 +19,7 @@ Web estática (GitHub Pages) con ejercicios para Noa, 8 años, 3.º de Primaria 
 10. Si se tocó algún `.js`/`.css` común: `node herramientas/subir-version.js`. Commit y push a `main` (GitHub ejecuta los tests y publica).
 
 ## Ejercicios ya publicados
-- No se cambian las preguntas ni los dibujos de ejercicios publicados (puede que ya estén respondidos). Las mejoras se aplican a los ejercicios nuevos, con una opción del dibujo si hace falta (p. ej. `data-senala` en `.paisaje`).
+- No se cambian las preguntas ni las respuestas de ejercicios publicados (puede que ya estén respondidos). Sí se pueden mejorar sus dibujos para que se entiendan mejor, siempre que la respuesta siga siendo la misma.
 - Letras en los dibujos: cada letra debe señalar sin dudas un solo elemento. Si queda cerca de otro, con raya y punto hasta su elemento.
 
 ## Código
