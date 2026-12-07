@@ -500,10 +500,14 @@ function dibujarPaisaje(div){
   // fauna
   if(hay('fauna')){const t=texto(s,232,282,'🦌',{'font-size':34});t.setAttribute('role','img');}
   // letras (o nombres)
-  const POS={relieve:montana?[205,62]:[mar?40:370,mar?128:140],agua:[150,178],'vegetación':[66,250],fauna:[232,240],edificios:[232,142],
-    carretera:[28,223],puente:[166,192],'túnel':[38,108],cultivo:[60,170]};
+  // cada letra va en un sitio libre y, con una raya y un punto rojo, señala justo el elemento (así no se confunde con lo que tiene al lado)
+  const POS={relieve:montana?[205,62]:[mar?40:370,mar?128:140],agua:[160,138],'vegetación':[72,250],fauna:[292,262],edificios:mar?[226,140]:[336,140],
+    carretera:[262,223],puente:[166,190],'túnel':[38,108],cultivo:[60,170]};
+  const ANCLA={relieve:null,agua:[200,146],'vegetación':null,fauna:[246,266],edificios:mar?[268,152]:[306,166],carretera:null,puente:[166,212],'túnel':[76,114],cultivo:null};
   const NOM={relieve:montana?'montañas':'llanura',agua:'río','vegetación':'árboles',fauna:'animal',edificios:'edificios',carretera:'carretera',puente:'puente','túnel':'túnel',cultivo:'cultivo'};
-  for(const e in POS){if(e!=='relieve'&&!hay(e))continue;etiquetaEn(s,div,e,POS[e][0],POS[e][1],NOM[e],{'font-size':13});}
+  for(const e in POS){if(e!=='relieve'&&!hay(e))continue;
+    if(ANCLA[e]&&letraDe(div,e)){const [x1,y1]=POS[e],[x2,y2]=ANCLA[e];el('line',{x1,y1,x2,y2,stroke:'#e4452c','stroke-width':3},s);el('circle',{cx:x2,cy:y2,r:4.5,fill:'#e4452c',stroke:'#fff','stroke-width':1.5},s);}
+    etiquetaEn(s,div,e,POS[e][0],POS[e][1],NOM[e],{'font-size':13});}
   div.appendChild(s);
 }
 
