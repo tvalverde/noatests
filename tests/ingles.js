@@ -5,6 +5,7 @@
      según lo que hay dentro y si la comida se cuenta (tabla del libro, páginas 23 y 27)
    - Is/Are, some/any (negativa → any), Can you count it?, First/Next/Finally por posición, 1-2-3 por la palabra de orden, c o s
    - cada comida que se dibuja existe en el dibujo, y cada pregunta que dice "Look" tiene dibujo
+   - cada pregunta de lectura muestra el texto que pregunta
    Uso: node tests/ingles.js */
 const {JSDOM}=require('jsdom');const fs=require('fs');const path=require('path');
 const raiz=path.join(__dirname,'..');
@@ -35,6 +36,7 @@ for(const f of examenes.sort()){
   qs.forEach((q,k)=>{
     const P='pregunta '+(k+1)+': ';const h=q.querySelector('h2').textContent;
     if(/^\s*\d*\s*Look/.test(h)&&!q.querySelector('.comidas,.bandeja,.comida'))fallo(P+'dice "Look" y no tiene dibujo');
+    if(q.dataset.tipo==='lectura'&&!q.querySelector('.texto-ingles'))fallo(P+'pregunta sobre una lectura que no se ve en el ejercicio');
     const letras={};q.querySelectorAll('.comidas').forEach(c=>{const vis=[...c.querySelectorAll('.letra-ing')].map(x=>x.textContent);
       c.dataset.letras.split(';').forEach(p=>{const [L,v]=p.split('=');letras[L]=v;if(!vis.includes(L))fallo(P+'la letra '+L+' no se ve');if(!(v in SE_CUENTA))fallo(P+v+' no es comida de la unidad');});
       if(!c.querySelectorAll('.emoji').length)fallo(P+'las tarjetas de comida no se han pintado');});

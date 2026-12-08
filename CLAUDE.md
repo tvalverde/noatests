@@ -20,6 +20,7 @@ Web estática (GitHub Pages) con ejercicios para Noa, 8 años, 3.º de Primaria 
 
 ## Ejercicios ya publicados
 - No se cambian las preguntas ni las respuestas de ejercicios publicados (puede que ya estén respondidos). Sí se pueden mejorar sus dibujos para que se entiendan mejor, siempre que la respuesta siga siendo la misma.
+- Nunca preguntar por un texto o dibujo que no esté en el propio ejercicio: si hay que leer, el texto (escrito por nosotros, no copiado del libro) va en la pregunta.
 - Letras en los dibujos: cada letra debe señalar sin dudas un solo elemento. Si queda cerca de otro, con raya y punto hasta su elemento.
 
 ## Código

@@ -46,7 +46,7 @@ def pasos(frases):  # frases sin la palabra de orden; la respuesta es First, Nex
     return [fila('%d. '%(k+1)+H+', '+html.escape(f)+' '+g(ORDEN[k],ORDEN),'data-paso="%d"'%(k+1)) for k,f in enumerate(frases)]
 def numera(frases):  # frases que empiezan por First/Next/Finally, desordenadas; la respuesta es su posición
     return [fila(html.escape(f)+' '+g(str(ORDEN.index(f.split(',')[0])+1),['1','2','3']),'data-orden="1"') for f in frases]
-def texto(t):return '  <div class="fila texto-ingles" style="background:#fff8e7;border-radius:12px;padding:10px 12px;line-height:1.6">%s</div>'%html.escape(t)
+def texto(t):return '  <div class="fila texto-ingles" style="background:#fff8e7;border-radius:12px;padding:10px 12px;line-height:1.6">%s</div>'%html.escape(t).replace('\n','<br>')
 
 def pagina(num,P):
     cuerpo='\n'.join(preg(k+1,*p) for k,p in enumerate(P))
@@ -128,7 +128,8 @@ E2=[
 ('is-there-any','Look in the shop. Answer.',[bandeja(T2,'The shop','tienda'),
   pregunta_hay('ice cream',T2),pregunta_hay('vegetables',T2),pregunta_hay('rice',T2),pregunta_hay('strawberries',T2)]),
 ('is-there-any','Is or Are?',[is_are('biscuits'),is_are('fruit'),is_are('crisps'),is_are('ice cream')]),
-('lectura','The wrong sandwich. True or false?',[
+('lectura','Read the story and answer: true or false?',[
+  texto("The wrong sandwich\nMia makes a sunshine sandwich for a sandwich competition. It's got cheese, salad and banana in it. She puts it in a red lunch box. At the competition, there are lots of red lunch boxes. Mia opens one, but there are tuna sandwiches in it! It's the wrong lunch box. Mia doesn't win the prize, but she has fun."),
   fila("Mia makes a sandwich for a competition. "+g('True',TF)),
   fila("Mia's sunshine sandwich has got cheese, salad and banana in it. "+g('True',TF)),
   fila("Mia puts her sandwich in a blue lunch box. "+g('False',TF)),
@@ -166,11 +167,12 @@ E3=[
   fila('B: '+H+' some pasta with tomato sauce, please? '+g('Could I have',['Could I have','Here you are','Would you like'])),
   fila('A: Sure, '+g('here you are.',['here you are.','yes, please.',"I'd like."])),
   fila('A: Would you like some juice?'),fila('B: '+g('Yes, please.',['Yes, please.','Here you are.','What would you like?']))]),
-('lectura',"Sally's Super Sandwiches. Who is it? Choose.",[
-  fila('Who puts onion in their sandwich? '+g('Jack',['Jack','Arusha','Maria'])),
-  fila('Who eats a sandwich called the Super‑dooper? '+g('Maria',['Jack','Arusha','Maria'])),
-  fila('Who loves potato cheese sandwiches? '+g('Arusha',['Jack','Arusha','Maria'])),
-  fila('Where is Arusha from? '+g('India',['New Zealand','India','the USA']))]),
+('lectura',"Read about Super Sandwiches. Who is it? Choose.",[
+  texto("Hi, I'm Ben. I'm from Australia. My favourite sandwich has got cheese and tomato in it.\nHello, I'm Lily. I'm from England. I love egg sandwiches with salad, but I don't like onion.\nHi! I'm Omar. I'm from Spain. I put chicken and onion in my sandwich."),
+  fila('Who puts onion in their sandwich? '+g('Omar',['Ben','Lily','Omar'])),
+  fila('Who loves egg sandwiches? '+g('Lily',['Ben','Lily','Omar'])),
+  fila('Who has got cheese and tomato in their sandwich? '+g('Ben',['Ben','Lily','Omar'])),
+  fila('Where is Ben from? '+g('Australia',['Australia','Spain','England']))]),
 ('orden','Put the sentences in order: 1, 2 or 3?',numera(['Next, we have chicken with vegetables.','Finally, we have chocolate ice cream.',"First, there's a big salad."])),
 ('deletreo','Say and spell. c or s?',[hueco_letra('salad',0),hueco_letra('nice',2),hueco_letra('sandwich',0),hueco_letra('juice',3)]),
 ]
